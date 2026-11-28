@@ -232,6 +232,30 @@ public class VooDAO {
         }
         return lista;
     }
+    
+    public List<Voo> listarVoosDoFuncionario(String cpf, int numVooIgnorar) {
+        List<Voo> lista = new ArrayList<>();
+
+        String sql = "SELECT v.num_voo, v.adm_cpf, v.id_aeronave, v.data, v.assentos_disponiveis, "
+                   + "v.cidade_origem, v.cidade_destino, v.horario_partida, v.horario_chegada "
+                   + "FROM empresa.voo v "
+                   + "JOIN empresa.trabalha_em t ON t.num_voo = v.num_voo "
+                   + "WHERE t.mt_cpf = ? AND v.num_voo <> ?";
+
+        try (PreparedStatement stmt = c.prepareStatement(sql)) {
+            stmt.setString(1, cpf);
+            stmt.setInt(2, numVooIgnorar);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                lista.add(montarVoo(rs));
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(VooDAO.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+        return lista;
+    }
 
     public int contarPassagens(int numVoo) {
         String sql = "SELECT COUNT(*) FROM empresa.passagem WHERE num_voo = ?";

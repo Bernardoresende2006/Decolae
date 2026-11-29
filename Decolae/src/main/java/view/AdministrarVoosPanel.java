@@ -370,6 +370,7 @@ public class AdministrarVoosPanel extends JPanel {
     }
 
     public void carregarDados() {
+        limparFormulario();
         carregarCombos();
         atualizarTabela();
     }

@@ -450,7 +450,8 @@ public class AeronavePanel extends JPanel {
         mostrarCartao("detalhes");
     }
 
-    private void abrirDetalhesEdicao(Aeronave a) {
+    private void abrirDetalhesEdicao(Aeronave a){
+        
         aeronaveSelecionada = a;
         boolean ehDono = isGerenteDono(a);
 

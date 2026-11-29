@@ -42,7 +42,7 @@ public class AeronaveControl {
             return "CPF do gerente inválido";
         }
         
-        if(viao.getNumAssentos() < 1 || viao.getNumAssentos() > 100){
+        if(viao.getNumAssentos() < 1 || viao.getNumAssentos() > 500){
             
             return "Números de assentos inválido";
         }

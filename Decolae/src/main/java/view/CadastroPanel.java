@@ -248,7 +248,7 @@ public class CadastroPanel extends JPanel {
         String resposta = control.cadastrarPessoa(pessoa, confirmarSenha);
         JOptionPane.showMessageDialog(this, resposta);
 
-        if (resposta.equals("Cadastro realizado")) {
+        if (resposta.equals("Conta cadastrada.")) {
             limparCampos();
             frame.trocarTela("loginPanel");
         }

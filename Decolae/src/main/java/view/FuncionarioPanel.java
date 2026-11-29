@@ -8,15 +8,8 @@ import DAO.FuncionarioDAO;
 import control.FuncionarioControl;
 import java.awt.Color;
 import java.util.ArrayList;
-import java.util.List;
 import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.table.DefaultTableModel;
 
 import model.Funcionario;
 
@@ -24,7 +17,7 @@ public class FuncionarioPanel extends javax.swing.JPanel {
     
     private FrameTelas frameTelas;
     private FuncionarioControl control;
-    private List<Funcionario> listaFuncionarios;
+//    private List<Funcionario> listaFuncionarios;
     private Funcionario funcionarioSelecionado;
     private FuncionarioDialog funcionarioDialog;    
     
@@ -32,6 +25,7 @@ public class FuncionarioPanel extends javax.swing.JPanel {
         this.frameTelas = frameTelas;
         initComponents();
         inicializarVariaveis();
+        this.control = new FuncionarioControl(); 
         estilizarComponentes();
         
         carregarFuncionarios();
@@ -268,7 +262,47 @@ public class FuncionarioPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_CadastrarFuncionarioButtonActionPerformed
 
     private void ExcluirFuncionarioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExcluirFuncionarioButtonActionPerformed
-        // TODO add your handling code here:
+        Funcionario selecionado = jList2.getSelectedValue();
+        
+        if(selecionado == null){
+            JOptionPane.showMessageDialog(
+            this,
+            "Nenhum funcionário foi selecionado para remoção.",
+            "Aviso",
+            JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+        
+        int resposta = JOptionPane.showConfirmDialog(
+            this, 
+            "Tem certeza que deseja excluir o funcionário(a):\n" + selecionado.getNome() + "?", 
+            "Confirmar Exclusão", 
+            JOptionPane.YES_NO_OPTION, 
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        if (resposta != JOptionPane.YES_OPTION) {
+            return; 
+        }
+        
+        boolean remocao = control.removerFuncionario(selecionado.getCpf());
+        if (remocao) {
+            JOptionPane.showMessageDialog(
+                this, 
+                "Funcionário(a) excluído(a) com sucesso!", 
+                "Sucesso", 
+                JOptionPane.INFORMATION_MESSAGE
+            );
+        } else {
+            JOptionPane.showMessageDialog(
+                this, 
+                "Erro ao excluir o funcionário(a). Verifique se ele possui vínculos no sistema.", 
+                "Erro", 
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+        carregarFuncionarios();
     }//GEN-LAST:event_ExcluirFuncionarioButtonActionPerformed
 
 

@@ -92,6 +92,60 @@ public class FuncionarioDAO {
             return false;
         }
     }
-        
     
+    public boolean excluirFuncionario(String cpf){
+    System.out.println("--- INICIANDO EXCLUSÃO DO CPF: " + cpf + " ---");
+    
+    String sql1 = "DELETE FROM empresa.funcionario WHERE funcionario_cpf = ?";
+    
+    try(PreparedStatement stmt = c.prepareStatement(sql1)){
+        stmt.setString(1, cpf);
+        int linhasAfetadas = stmt.executeUpdate();
+        System.out.println("1. Delete na tabela FUNCIONARIO. Linhas afetadas: " + linhasAfetadas);
+        
+        if(linhasAfetadas == 0){
+            System.out.println("ERRO: Nenhum funcionário encontrado com esse CPF na tabela funcionario.");
+            return false;
+        }
+    } catch(SQLException ex){
+        System.out.println("ERRO SQL ao deletar da tabela FUNCIONARIO: " + ex.getMessage());
+        ex.printStackTrace();
+        return false;
+    }
+    
+    if(existeFunc_emCliente(cpf)){
+        System.out.println("2. O funcionário TAMBÉM É CLIENTE. A tabela pessoa NÃO será apagada.");
+        return true; 
+    }
+    
+    System.out.println("3. Funcionário não é cliente. Apagando da tabela PESSOA...");
+    String sql2 = "DELETE FROM empresa.pessoa WHERE cpf = ?";
+    
+    try(PreparedStatement stmt = c.prepareStatement(sql2)){
+        stmt.setString(1, cpf);
+        int linhasAfetadas = stmt.executeUpdate();
+        System.out.println("4. Delete na tabela PESSOA. Linhas afetadas: " + linhasAfetadas);
+        return linhasAfetadas > 0;
+    } catch(SQLException ex){
+        System.out.println("ERRO SQL ao deletar da tabela PESSOA: " + ex.getMessage());
+        ex.printStackTrace();
+        return false;
+    }
+}
+    
+    public boolean existeFunc_emCliente(String cpf){
+        //Aqui se o funcionário não tiver cadastrado como cliente, ele também vai ser apagado na table pessoa
+        String sql = "SELECT cliente_cpf FROM empresa.cliente WHERE cliente_cpf = ?";
+        
+        try(PreparedStatement consulta = c.prepareStatement(sql)){
+            consulta.setString(1, cpf);
+            ResultSet resultado = consulta.executeQuery();
+            return resultado.next();
+            
+        }catch(SQLException ex){
+
+            return true;
+        }
+        
+    }
 }

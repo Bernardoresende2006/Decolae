@@ -25,6 +25,10 @@ public class FuncionarioControl {
         return dao.atualizarFuncionario(f);
     }   
     
+    public boolean removerFuncionario(String cpf){
+        
+        return dao.excluirFuncionario(cpf);
+    }
     
     
 }

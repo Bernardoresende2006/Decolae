@@ -13,6 +13,11 @@ import model.Voo;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Arrays;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
+import java.time.Duration;
+import java.util.Comparator;
+import java.util.ArrayList;
 
 public class VooControl {
 
@@ -20,6 +25,9 @@ public class VooControl {
     public static final String COPILOTO = "Copiloto";
     public static final String COMISSARIO = "Comissário de Bordo";
     private static final int ASSENTOS_INICIAIS = 102;
+    private static final int INTERVALO_MINIMO_AERONAVE_HORAS = 8; 
+    private static final int JANELA_DISPONIVEL_HORAS = 12;
+    private static final int DESCANSO_HORAS = 36;
     private PessoaControl pessoaControl; 
 
     private VooDAO dao;
@@ -109,7 +117,18 @@ public class VooControl {
 
         if (!edicao && dao.existeNumVoo(v.getNumVoo())) return "Já existe um voo com esse número";
         if (edicao && !dao.existeNumVoo(v.getNumVoo())) return "O voo não existe mais";
+
+        r = validarDisponibilidadeAeronave(v);
+        if (!r.equals("OK")) return r;
         
+        String[] cpfsEquipe = {v.getPilotoCpf(), v.getCopilotoCpf(), v.getComissario1Cpf(), v.getComissario2Cpf()};
+        String[] funcoes = {"piloto", "copiloto", "comissário 1", "comissário 2"};
+
+        for (int i = 0; i < cpfsEquipe.length; i++) {
+            r = validarEscalaTripulante(cpfsEquipe[i], funcoes[i], v);
+            if (!r.equals("OK")) return r;
+        }
+
         return "OK";
     }
 
@@ -170,4 +189,105 @@ public class VooControl {
         if (dao.excluir(numVoo)) return "Voo excluído.";
         return "Não foi possível excluir o voo.";
     }
+    
+    private LocalDateTime[] periodoDoVoo(LocalDate data, LocalTime partida, LocalTime chegada) {
+        LocalDateTime inicio = LocalDateTime.of(data, partida);
+        LocalDateTime fim = LocalDateTime.of(data, chegada);
+        if (!chegada.isAfter(partida)) fim = fim.plusDays(1);
+        return new LocalDateTime[]{inicio, fim};
+    }
+
+        public List<Aeronave> aeronavesDisponiveis(LocalDate data, Trajeto trajeto, int numVooIgnorar) {
+        if (data == null || trajeto == null) return new java.util.ArrayList<>();
+
+        LocalDateTime[] p = periodoDoVoo(data, trajeto.getHoraPartida(), trajeto.getHoraChegada());
+
+        return dao.listarAeronavesLivres(p[0].minusHours(INTERVALO_MINIMO_AERONAVE_HORAS),
+                                         p[1].plusHours(INTERVALO_MINIMO_AERONAVE_HORAS),
+                                         numVooIgnorar);
+    }
+
+    private String validarDisponibilidadeAeronave(Voo v) {
+        Trajeto trajeto = new Trajeto(v.getOrigem(), v.getDestino(), v.getHoraPartida(), v.getHoraChegada());
+
+        for (Aeronave a : aeronavesDisponiveis(v.getData(), trajeto, v.getNumVoo())) {
+            if (a.getIdAeronave() == v.getIdAeronave()) return "OK";
+        }
+
+        return "Esta aeronave possui outro voo muito próximo deste horário. "
+             + "É necessário um intervalo mínimo de "
+             + INTERVALO_MINIMO_AERONAVE_HORAS + " horas entre voos da mesma aeronave.";
+    }
+    
+    private String validarEscalaTripulante(String cpf, String nomeFuncao, Voo v) {
+
+        // voo n pode durar mais que a janela
+        LocalDateTime[] pNovo = periodoDoVoo(v.getData(), v.getHoraPartida(), v.getHoraChegada());
+        if (Duration.between(pNovo[0], pNovo[1]).compareTo(Duration.ofHours(JANELA_DISPONIVEL_HORAS)) > 0) {
+            return "O voo não pode durar mais de " + JANELA_DISPONIVEL_HORAS + " horas.";
+        }
+
+        // voos que o tripulante já tem + o voo novo
+        List<Voo> voos = new ArrayList<>(dao.listarVoosDoFuncionario(cpf, v.getNumVoo()));
+        voos.add(v);
+        voos.sort(Comparator.comparing(x -> LocalDateTime.of(x.getData(), x.getHoraPartida())));
+
+        LocalDateTime inicioJornada = null;
+        LocalDateTime fimAnterior = null;
+        Voo anterior = null;
+        boolean jornadaTemNovo = false;
+
+        for (Voo atual : voos) {
+            LocalDateTime[] p = periodoDoVoo(atual.getData(), atual.getHoraPartida(), atual.getHoraChegada());
+
+            if (anterior == null) {
+                // primeiro voo: abre a jornada
+                inicioJornada = p[0];
+                jornadaTemNovo = (atual == v);
+            } else {
+                LocalDateTime fimJanela   = inicioJornada.plusHours(JANELA_DISPONIVEL_HORAS);
+                LocalDateTime fimDescanso = fimJanela.plusHours(DESCANSO_HORAS);
+
+                if (p[0].isBefore(fimAnterior)) {
+                    if (atual == v || anterior == v) {
+                        return "O " + nomeFuncao + " já está escalado no voo "
+                             + (atual == v ? anterior.getNumVoo() : atual.getNumVoo())
+                             + " nesse horário.";
+                    }
+
+                } else if (p[0].isBefore(fimJanela)) {
+                    if (jornadaTemNovo || atual == v) {
+                        if (!anterior.getDestino().equalsIgnoreCase(atual.getOrigem())) {
+                            return "O " + nomeFuncao + " só pode seguir para outro voo dentro das "
+                                 + JANELA_DISPONIVEL_HORAS + "h se ele sair de " + anterior.getDestino()
+                                 + " (destino do voo " + anterior.getNumVoo() + ").";
+                        }
+                        if (p[1].isAfter(fimJanela)) {
+                            return "O " + nomeFuncao + " não pode fazer o voo " + atual.getNumVoo()
+                                 + ": ele terminaria depois das " + JANELA_DISPONIVEL_HORAS
+                                 + "h de jornada.";
+                        }
+                    }
+                    if (atual == v) jornadaTemNovo = true;
+
+                } else if (p[0].isBefore(fimDescanso)) {
+                    if (jornadaTemNovo || atual == v) {
+                        return "O " + nomeFuncao + " está em descanso (" + DESCANSO_HORAS
+                             + "h após a jornada de " + JANELA_DISPONIVEL_HORAS + "h).";
+                    }
+
+                } else {
+                    // nova jornada
+                    inicioJornada = p[0];
+                    jornadaTemNovo = (atual == v);
+                }
+            }
+
+            anterior = atual;
+            fimAnterior = p[1];
+        }
+
+        return "OK";
+    }
+
 }

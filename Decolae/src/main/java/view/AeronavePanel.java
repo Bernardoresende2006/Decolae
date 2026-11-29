@@ -57,7 +57,6 @@ public class AeronavePanel extends JPanel {
 
     // ===== COMPONENTES DA LISTA =====
     private JLabel Titulo;
-    private JLabel lblLegenda;
     private DefaultTableModel modeloTabela;
     private JTable jTable1;
     private JScrollPane jScrollPane1;
@@ -103,7 +102,6 @@ public class AeronavePanel extends JPanel {
         PainelDetalhes = new JPanel(new BorderLayout(0, 15));
 
         Titulo = new JLabel("GERENCIAMENTO DE AERONAVES");
-        lblLegenda = new JLabel("Clique em uma aeronave para ver detalhes (linhas claras são de outros gerentes)");
 
         modeloTabela = new DefaultTableModel(
             new Object[][]{},
@@ -126,7 +124,7 @@ public class AeronavePanel extends JPanel {
         lblId = new JLabel("ID da Aeronave:", SwingConstants.RIGHT);
         lblModelo = new JLabel("Modelo:", SwingConstants.RIGHT);
         lblLocalizacao = new JLabel("Localização:", SwingConstants.RIGHT);
-        lblAssentos = new JLabel("Número de Assentos (1-100):", SwingConstants.RIGHT);
+        lblAssentos = new JLabel("Número de Assentos (1-102):", SwingConstants.RIGHT);
         lblGerenteCpf = new JLabel("CPF do Gerente Responsável:", SwingConstants.RIGHT);
 
         txtId = new JTextField(25);
@@ -176,7 +174,6 @@ public class AeronavePanel extends JPanel {
         JPanel topoLista = new JPanel(new BorderLayout());
         topoLista.setOpaque(false);
         topoLista.add(Titulo, BorderLayout.NORTH);
-        topoLista.add(lblLegenda, BorderLayout.SOUTH);
         PainelLista.add(topoLista, BorderLayout.NORTH);
 
         jTable1.addMouseListener(new MouseAdapter() {
@@ -267,12 +264,9 @@ public class AeronavePanel extends JPanel {
         PainelDetalhes.setOpaque(false);
         PainelDetalhes.setBorder(BorderFactory.createEmptyBorder(25, 40, 25, 40));
 
-        // Títulos e legendas
+        // Títulos 
         Titulo.setFont(new Font(FONTE, Font.BOLD, 20));
         Titulo.setForeground(BRANCO);
-
-        lblLegenda.setFont(new Font(FONTE, Font.PLAIN, 12));
-        lblLegenda.setForeground(CINZA);
 
         lblTituloDetalhes.setFont(new Font(FONTE, Font.BOLD, 20));
         lblTituloDetalhes.setForeground(BRANCO);
@@ -353,10 +347,9 @@ public class AeronavePanel extends JPanel {
             );
         }
 
-        txtId.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Ex: 106");
         txtModelo.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Ex: Boeing 737-800");
         txtLocalizacao.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Ex: Aeroporto de Guarulhos - SP");
-        txtAssentos.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Número entre 1 e 100");
+        txtAssentos.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Número entre 1 e 102");
 
         estilizarBotao(NovaAeronave, "#087ebd", "#1ea0dc", 180, 42);
         estilizarBotao(btnVoltarDetalhes, "#1e293b", "#334155", 120, 40);

@@ -108,20 +108,44 @@ public class PessoaControl {
         
         if(resposta.equals("OK")){
             
-            if(dao.existeEmail(pessoa.getEmail())){
-                return "Este email já está em uso.";
+            if(dao.existeEmCliente(pessoa.getCpf())){
+                
+                return "Conta já existe nesse cpf.";
             }
             
+            if(dao.existeEmail(pessoa.getEmail().trim(), pessoa.getCpf())){
+                
+                return "Email já em uso.";
+            }
+            
+            if(dao.existeEmFuncionario(pessoa.getCpf())){
+                
+                if(dao.atualizar(pessoa)){
+                    
+                    if(clienteControl.cadastrarCliente(pessoa.getCpf())){
+                        
+                        return "Conta cadastrada.";
+                    }
+                    
+                    return "Erro ao cadastrar como cliente";      
+                } 
+                
+                return "Erro ao cadastrar";
+            }
+                  
             if(dao.salvar(pessoa)){
                 
                 if(clienteControl.cadastrarCliente(pessoa.getCpf())){
-                    return "Cadastro realizado.";         
+                    
+                    return "Conta cadastrada.";
                 }
-                return "Erro ao vincular como cliente";
+                
+                return "Erro ao cadastrar como cliente.";
             }
-            return "Erro ao cadastrar.";
+            
+            return "Erro ao cadastrar";
         }
-        return resposta;
         
+        return resposta;
     }
 }

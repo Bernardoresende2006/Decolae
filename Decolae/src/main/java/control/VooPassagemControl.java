@@ -31,11 +31,11 @@ public class VooPassagemControl {
     }
     
     public boolean verificaDadosCompra(String cvv, String titular, String nCartao){
-        if(cvv == null || cvv.trim().isEmpty() || titular == null || titular.trim().isEmpty()) return false;
+        if(cvv == null || cvv.trim().isEmpty() || titular == null || titular.trim().isEmpty() || nCartao == null || nCartao.trim().isEmpty()) return false;
         
         try {
             Integer.parseInt(cvv.trim());
-            Integer.parseInt(titular.trim());
+            Integer.parseInt(nCartao.trim());
         } catch (NumberFormatException e) {
             return false;
         }

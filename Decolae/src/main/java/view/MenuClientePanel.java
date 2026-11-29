@@ -14,6 +14,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import model.Passagem;
 /**
  *
  * @author lflea
@@ -735,8 +736,10 @@ public class MenuClientePanel extends javax.swing.JPanel {
                     return;
                 }
 
-                boolean resultInsertPassagem = this.control.inserePassagemControl(this.numAssentoSelecionado,this.frameTelas.getUsuario().getCpf(), 
+                Passagem passagem = new Passagem(this.numAssentoSelecionado,this.frameTelas.getUsuario().getCpf(), 
                         origemCombo.getSelectedItem()+"", destinoCombo.getSelectedItem()+"", this.horarioSelecionado);
+                
+                boolean resultInsertPassagem = this.control.inserePassagemControl(passagem);
                 
                 if(resultInsertPassagem){
                     javax.swing.JOptionPane.showMessageDialog(this, 

@@ -4,6 +4,7 @@ package control;
 import DAO.VooPassagemDAO;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import model.Passagem;
 
 
 public class VooPassagemControl {
@@ -26,8 +27,8 @@ public class VooPassagemControl {
         return dao.consultaHorariosVoo(cidadeOrigem, cidadeDestino);
     }
     
-    public boolean inserePassagemControl(int numAssento, String clienteCpf, String origem, String destino, LocalTime horarioPartida){
-        return dao.inserePassagem(numAssento, clienteCpf, origem, destino, horarioPartida);
+    public boolean inserePassagemControl(Passagem passagem){
+        return dao.inserePassagem(passagem);
     }
     
     public boolean verificaDadosCompra(String cvv, String titular, String nCartao){
@@ -42,4 +43,6 @@ public class VooPassagemControl {
         
         return true;
     }
+    
+    
 }

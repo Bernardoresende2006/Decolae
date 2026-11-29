@@ -9,6 +9,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import model.Passagem;
 import tool.Conexao;
 
 public class VooPassagemDAO {
@@ -86,7 +87,7 @@ public class VooPassagemDAO {
         return horarioResult;
     }
     
-    public boolean inserePassagem(int numAssento, String clienteCpf, String origem, String destino, LocalTime horarioPartida){
+    public boolean inserePassagem(Passagem passagem){
         String sql = "INSERT INTO empresa.passagem (num_assento, num_voo, cliente_cpf, preco, origem, partida, tempo_trajeto) "
            + "SELECT "
            + "  ?, "                            
@@ -102,11 +103,11 @@ public class VooPassagemDAO {
            + "  AND v.horario_partida = ?";
         
         try(PreparedStatement consulta = c.prepareStatement(sql)){
-            consulta.setInt(1, numAssento);
-            consulta.setString(2, clienteCpf);
-            consulta.setString(3, origem);
-            consulta.setString(4, destino);
-            consulta.setObject(5, horarioPartida);
+            consulta.setInt(1, passagem.getNumAssento());
+            consulta.setString(2, passagem.getClienteCpf());
+            consulta.setString(3, passagem.getOrigem());
+            consulta.setString(4, passagem.getDestino());
+            consulta.setObject(5, passagem.getHorarioPartida());
             
             int resultado = consulta.executeUpdate();
             if(resultado>0) return true;

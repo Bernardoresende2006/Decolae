@@ -124,7 +124,7 @@ public class AeronavePanel extends JPanel {
         lblId = new JLabel("ID da Aeronave:", SwingConstants.RIGHT);
         lblModelo = new JLabel("Modelo:", SwingConstants.RIGHT);
         lblLocalizacao = new JLabel("Localização:", SwingConstants.RIGHT);
-        lblAssentos = new JLabel("Número de Assentos (1-102):", SwingConstants.RIGHT);
+        lblAssentos = new JLabel("Número de Assentos:", SwingConstants.RIGHT);
         lblGerenteCpf = new JLabel("CPF do Gerente Responsável:", SwingConstants.RIGHT);
 
         txtId = new JTextField(25);
@@ -428,13 +428,13 @@ public class AeronavePanel extends JPanel {
         txtId.setText("");
         txtModelo.setText("");
         txtLocalizacao.setText("");
-        txtAssentos.setText("");
+        txtAssentos.setText("102");
         txtGerenteCpf.setText(getCpfGerenteLogado());
 
         txtId.setEditable(true);
         txtModelo.setEditable(true);
         txtLocalizacao.setEditable(true);
-        txtAssentos.setEditable(true);
+        txtAssentos.setEditable(false);
 
         btnCadastrar.setVisible(true);
         btnAtualizar.setVisible(false);
@@ -460,7 +460,7 @@ public class AeronavePanel extends JPanel {
         txtId.setEditable(false);
         txtModelo.setEditable(ehDono);
         txtLocalizacao.setEditable(ehDono);
-        txtAssentos.setEditable(ehDono);
+        txtAssentos.setEditable(false);
 
         btnCadastrar.setVisible(false);
         btnAtualizar.setVisible(ehDono);

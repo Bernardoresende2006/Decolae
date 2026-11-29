@@ -1,4 +1,4 @@
-/*
+    /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -74,6 +74,6 @@ public class Funcionario extends Pessoa {
     
     @Override
     public String toString() {
-        return ""+     cpf + "|     " + nome + "     |     " + cargo + "     |      R$" + salario + ",00";
+        return String.format("%-15s | %-30s | %-20s | R$ %,.2f", cpf, nome, cargo, salario);
     }
 }

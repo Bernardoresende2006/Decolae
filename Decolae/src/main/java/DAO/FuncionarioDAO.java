@@ -26,7 +26,13 @@ public class FuncionarioDAO {
         
         ArrayList<Funcionario> FuncResults = new ArrayList<>();
         
-        String sql = "SELECT cpf, nome, cargo, salario FROM empresa.funcionario, empresa.pessoa WHERE funcionario_cpf= cpf AND cpf IN (SELECT funcionario_cpf FROM empresa.funcionario) ";
+        String sql = "SELECT cpf, nome, email, sexo, data_nascimento, cargo, salario "
+                + "FROM empresa.funcionario, empresa.pessoa "
+                + "WHERE funcionario_cpf= cpf "
+                + "AND cpf NOT IN "
+                    + "(SELECT funcionario_cpf "
+                    + "FROM empresa.funcionario "
+                    + "WHERE cargo = 'Gerente')";
         
         try(PreparedStatement consulta = c.prepareStatement(sql)){
             ResultSet resultado = consulta.executeQuery();
@@ -35,6 +41,9 @@ public class FuncionarioDAO {
                 Funcionario f = new Funcionario();
                 f.setCpf(resultado.getString("cpf"));
                 f.setNome(resultado.getString("nome"));
+                f.setEmail(resultado.getString("email"));
+                f.setSexo(resultado.getString("sexo"));
+                f.setDataNascimento(resultado.getDate("data_nascimento"));
                 f.setCargo(resultado.getString("cargo"));
                 f.setSalario(resultado.getFloat("salario"));
                 FuncResults.add(f);
@@ -46,5 +55,43 @@ public class FuncionarioDAO {
         }
         return FuncResults;
     }
+    
+    public boolean atualizarFuncionario(Funcionario f){
+        
+        String sql_funcionario = "UPDATE empresa.funcionario SET cargo = ?, salario = ? WHERE funcionario_cpf = ?";
+        String sql_pessoa = "UPDATE empresa.pessoa SET nome = ?, data_nascimento = ?, sexo = ?, email = ? WHERE cpf = ?";        
+        try {
+            c.setAutoCommit(false); 
+            
+            try (PreparedStatement stmtPessoa = c.prepareStatement(sql_pessoa)) {
+                stmtPessoa.setString(1, f.getNome());
+                
+                java.sql.Date dataSql = (f.getDataNascimento() != null) 
+                    ? new java.sql.Date(f.getDataNascimento().getTime()) 
+                    : null;
+                stmtPessoa.setDate(2, dataSql);
+                
+                stmtPessoa.setString(3, f.getSexo());
+                stmtPessoa.setString(4, f.getEmail());
+                stmtPessoa.setString(5, f.getCpf());
+                stmtPessoa.executeUpdate();
+            }
+            
+            try (PreparedStatement stmtFuncionario = c.prepareStatement(sql_funcionario)) {
+                stmtFuncionario.setString(1, f.getCargo());
+                stmtFuncionario.setFloat(2, f.getSalario());
+                stmtFuncionario.setString(3, f.getCpf());
+                stmtFuncionario.executeUpdate();
+            }
+            
+            c.commit(); 
+            c.setAutoCommit(true); 
+            return true;
+            
+        } catch (SQLException ex) {
+            return false;
+        }
+    }
+        
     
 }

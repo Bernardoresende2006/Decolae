@@ -26,22 +26,13 @@ public class FuncionarioPanel extends javax.swing.JPanel {
     private FuncionarioControl control;
     private List<Funcionario> listaFuncionarios;
     private Funcionario funcionarioSelecionado;
-    private FuncionarioDialog funcionarioDialog;
-    
-    private final Color FUNDO = new Color(11, 18, 32);
-    private final Color AZUL = new Color(8, 126, 189);
-    private final Color CIANO = new Color(56, 189, 248);
-    private final Color BRANCO = Color.WHITE;
-    private final Color CINZA = new Color(148, 163, 184);
-    private final Color FUNDO_COMPONENTE = new Color(30, 41, 59);
-    private final Color CINZA_CLARO = new Color(190, 190, 190);
-    private final Color PRETO = Color.BLACK; 
-    
+    private FuncionarioDialog funcionarioDialog;    
     
     public FuncionarioPanel(FrameTelas frameTelas){
         this.frameTelas = frameTelas;
         initComponents();
         inicializarVariaveis();
+        estilizarComponentes();
         
         carregarFuncionarios();
     }
@@ -70,6 +61,61 @@ public class FuncionarioPanel extends javax.swing.JPanel {
         jList2.setModel(model);
     }
     
+    private void estilizarComponentes() {
+        
+        this.setBackground(new Color(11, 17, 32)); 
+        this.jPanel1.setBackground(new Color(255, 255, 255)); 
+        this.jPanel2.setBackground(new Color(255, 255, 255)); 
+
+        this.jPanel1.putClientProperty("FlatLaf.style", "arc: 32; border: 1,1,1,1, #334155, 1, 32");
+
+        this.jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 32));
+        this.jLabel1.setForeground(new Color(15, 23, 42));
+
+        this.jTextField1.setEditable(false);
+        this.jTextField1.setBackground(new Color(248, 250, 252));
+        this.jTextField1.setForeground(new Color(100, 116, 139));
+        this.jTextField1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+        this.jTextField1.putClientProperty("FlatLaf.style", "arc: 8; borderColor: #CBD5E1; borderWidth: 1;");
+
+        this.jList2.setBackground(new Color(248, 250, 252));
+        this.jList2.setForeground(new Color(15, 23, 42));
+        this.jList2.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 16));
+        this.jList2.setSelectionBackground(new Color(8, 126, 189));
+        this.jList2.setSelectionForeground(Color.WHITE);
+        this.jList2.setFixedCellHeight(40); 
+
+        this.jScrollPane2.putClientProperty("FlatLaf.style", "arc: 12; borderColor: #CBD5E1; borderWidth: 1;");
+        this.jScrollPane2.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+
+        this.VoltarButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        this.VoltarButton.setFocusPainted(false);
+        this.VoltarButton.putClientProperty("FlatLaf.style",
+            "arc: 12; background: #0284C7; foreground: #FFFFFF; borderWidth: 0; " +
+            "hoverBackground: #0369A1; pressedBackground: #075985; font: bold 14");
+
+        this.EditarButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        this.EditarButton.setFocusPainted(false);
+        this.EditarButton.putClientProperty("FlatLaf.style",
+            "arc: 12; background: #16A34A; foreground: #FFFFFF; borderWidth: 0; " +
+            "hoverBackground: #15803D; pressedBackground: #166534; font: bold 14");
+
+        // 7. Estilizando o Botão "Cadastrar Novo Funcionário" (Laranja/Destaque)
+        this.CadastrarFuncionarioButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        this.CadastrarFuncionarioButton.setFocusPainted(false);
+        this.CadastrarFuncionarioButton.putClientProperty("FlatLaf.style",
+            "arc: 12; background: #EA580C; foreground: #FFFFFF; borderWidth: 0; " +
+            "hoverBackground: #C2410C; pressedBackground: #9A3412; font: bold 14");
+        
+        this.ExcluirFuncionarioButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        this.ExcluirFuncionarioButton.setFocusPainted(false);
+        this.ExcluirFuncionarioButton.putClientProperty("FlatLaf.style",
+    "arc: 12; background: #b91c1c; foreground: #FFFFFF; borderWidth: 0; " + 
+    "hoverBackground: #dc2626; pressedBackground: #991b1b; font: bold 14");
+        
+                
+    }
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -82,7 +128,8 @@ public class FuncionarioPanel extends javax.swing.JPanel {
         jTextField1 = new javax.swing.JTextField();
         VoltarButton = new javax.swing.JButton();
         EditarButton = new javax.swing.JButton();
-        VoltarButton1 = new javax.swing.JButton();
+        CadastrarFuncionarioButton = new javax.swing.JButton();
+        ExcluirFuncionarioButton = new javax.swing.JButton();
 
         jLabel1.setFont(new java.awt.Font("Noto Sans", 0, 40)); // NOI18N
         jLabel1.setText("Funcionários");
@@ -117,8 +164,11 @@ public class FuncionarioPanel extends javax.swing.JPanel {
         EditarButton.setText("Editar");
         EditarButton.addActionListener(this::EditarButtonActionPerformed);
 
-        VoltarButton1.setText("Cadastrar Novo Funcionário");
-        VoltarButton1.addActionListener(this::VoltarButton1ActionPerformed);
+        CadastrarFuncionarioButton.setText("Cadastrar Novo Funcionário");
+        CadastrarFuncionarioButton.addActionListener(this::CadastrarFuncionarioButtonActionPerformed);
+
+        ExcluirFuncionarioButton.setText("Excluir Funcionário");
+        ExcluirFuncionarioButton.addActionListener(this::ExcluirFuncionarioButtonActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -134,12 +184,16 @@ public class FuncionarioPanel extends javax.swing.JPanel {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 940, Short.MAX_VALUE)
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addGap(40, 40, 40)
                                 .addComponent(EditarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(VoltarButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(VoltarButton)))))
+                                .addComponent(CadastrarFuncionarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(54, 54, 54)
+                                .addComponent(ExcluirFuncionarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(60, 60, 60)
+                                .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(49, 49, 49)))))
                 .addContainerGap(172, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -155,7 +209,8 @@ public class FuncionarioPanel extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(EditarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(VoltarButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(CadastrarFuncionarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ExcluirFuncionarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(231, Short.MAX_VALUE))
         );
 
@@ -201,20 +256,27 @@ public class FuncionarioPanel extends javax.swing.JPanel {
             return;
         }
         this.funcionarioSelecionado = selecionado;
-        //frameTelas.trocarTela("FuncionarioDialog");
         this.funcionarioDialog.carregarFuncionarioSelecionado(funcionarioSelecionado);
         this.funcionarioDialog.setVisible(true);
+        carregarFuncionarios();
     }//GEN-LAST:event_EditarButtonActionPerformed
 
-    private void VoltarButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VoltarButton1ActionPerformed
+    
+    
+    private void CadastrarFuncionarioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CadastrarFuncionarioButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_VoltarButton1ActionPerformed
+    }//GEN-LAST:event_CadastrarFuncionarioButtonActionPerformed
+
+    private void ExcluirFuncionarioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExcluirFuncionarioButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ExcluirFuncionarioButtonActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton CadastrarFuncionarioButton;
     private javax.swing.JButton EditarButton;
+    private javax.swing.JButton ExcluirFuncionarioButton;
     private javax.swing.JButton VoltarButton;
-    private javax.swing.JButton VoltarButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JList<Funcionario> jList2;
     private javax.swing.JPanel jPanel1;

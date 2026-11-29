@@ -20,4 +20,11 @@ public class FuncionarioControl {
         return dao.listarFuncionarios();
     }
     
+    public boolean atualizar(Funcionario f) {
+        
+        return dao.atualizarFuncionario(f);
+    }   
+    
+    
+    
 }

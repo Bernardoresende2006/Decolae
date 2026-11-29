@@ -19,7 +19,9 @@ public class FuncionarioPanel extends javax.swing.JPanel {
     private FuncionarioControl control;
 //    private List<Funcionario> listaFuncionarios;
     private Funcionario funcionarioSelecionado;
-    private FuncionarioDialog funcionarioDialog;    
+    private FuncionarioDialog funcionarioDialog;
+    private VerificarCPFDialog verifycpfDialog;
+    private CadastrarFuncDialog cadastrarFuncionarioDialog;
     
     public FuncionarioPanel(FrameTelas frameTelas){
         this.frameTelas = frameTelas;
@@ -33,6 +35,8 @@ public class FuncionarioPanel extends javax.swing.JPanel {
     
     public void inicializarVariaveis(){
         this.funcionarioDialog = new FuncionarioDialog(this.frameTelas, true);
+        this.verifycpfDialog = new VerificarCPFDialog(this.frameTelas, true);
+        this.cadastrarFuncionarioDialog = new CadastrarFuncDialog(this.frameTelas, true);
     }
     
     public FuncionarioPanel() {
@@ -258,7 +262,14 @@ public class FuncionarioPanel extends javax.swing.JPanel {
     
     
     private void CadastrarFuncionarioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CadastrarFuncionarioButtonActionPerformed
-        // TODO add your handling code here:
+        this.verifycpfDialog.setVisible(true);
+        if(verifycpfDialog.verificator == 1){
+            this.cadastrarFuncionarioDialog.setVisible(true);
+        }
+        if(verifycpfDialog.verificator == 2){
+            this.cadastrarFuncionarioDialog.setVisible(true);
+        }
+        carregarFuncionarios();
     }//GEN-LAST:event_CadastrarFuncionarioButtonActionPerformed
 
     private void ExcluirFuncionarioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExcluirFuncionarioButtonActionPerformed

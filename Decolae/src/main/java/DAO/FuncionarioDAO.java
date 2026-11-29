@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import model.Funcionario;
+import model.Pessoa;
 import tool.Conexao;
 
 public class FuncionarioDAO {
@@ -94,46 +95,36 @@ public class FuncionarioDAO {
     }
     
     public boolean excluirFuncionario(String cpf){
-    System.out.println("--- INICIANDO EXCLUSÃO DO CPF: " + cpf + " ---");
-    
-    String sql1 = "DELETE FROM empresa.funcionario WHERE funcionario_cpf = ?";
-    
-    try(PreparedStatement stmt = c.prepareStatement(sql1)){
-        stmt.setString(1, cpf);
-        int linhasAfetadas = stmt.executeUpdate();
-        System.out.println("1. Delete na tabela FUNCIONARIO. Linhas afetadas: " + linhasAfetadas);
-        
-        if(linhasAfetadas == 0){
-            System.out.println("ERRO: Nenhum funcionário encontrado com esse CPF na tabela funcionario.");
+   
+        String sql1 = "DELETE FROM empresa.funcionario WHERE funcionario_cpf = ?";
+
+        try(PreparedStatement stmt = c.prepareStatement(sql1)){
+            stmt.setString(1, cpf);
+            int linhasAfetadas = stmt.executeUpdate();
+
+            if(linhasAfetadas == 0){
+                return false;
+            }
+        } catch(SQLException ex){
             return false;
         }
-    } catch(SQLException ex){
-        System.out.println("ERRO SQL ao deletar da tabela FUNCIONARIO: " + ex.getMessage());
-        ex.printStackTrace();
-        return false;
+
+        if(existe_emCliente(cpf)){
+            return true; 
+        }
+
+        String sql2 = "DELETE FROM empresa.pessoa WHERE cpf = ?";
+
+        try(PreparedStatement stmt = c.prepareStatement(sql2)){
+            stmt.setString(1, cpf);
+            int linhasAfetadas = stmt.executeUpdate();
+            return linhasAfetadas > 0;
+        } catch(SQLException ex){
+            return false;
+        }
     }
     
-    if(existeFunc_emCliente(cpf)){
-        System.out.println("2. O funcionário TAMBÉM É CLIENTE. A tabela pessoa NÃO será apagada.");
-        return true; 
-    }
-    
-    System.out.println("3. Funcionário não é cliente. Apagando da tabela PESSOA...");
-    String sql2 = "DELETE FROM empresa.pessoa WHERE cpf = ?";
-    
-    try(PreparedStatement stmt = c.prepareStatement(sql2)){
-        stmt.setString(1, cpf);
-        int linhasAfetadas = stmt.executeUpdate();
-        System.out.println("4. Delete na tabela PESSOA. Linhas afetadas: " + linhasAfetadas);
-        return linhasAfetadas > 0;
-    } catch(SQLException ex){
-        System.out.println("ERRO SQL ao deletar da tabela PESSOA: " + ex.getMessage());
-        ex.printStackTrace();
-        return false;
-    }
-}
-    
-    public boolean existeFunc_emCliente(String cpf){
+    public boolean existe_emCliente(String cpf){
         //Aqui se o funcionário não tiver cadastrado como cliente, ele também vai ser apagado na table pessoa
         String sql = "SELECT cliente_cpf FROM empresa.cliente WHERE cliente_cpf = ?";
         
@@ -148,4 +139,34 @@ public class FuncionarioDAO {
         }
         
     }
+    
+    public boolean adicionarFuncionario_NovaPessoa(Pessoa p, Funcionario f){
+              
+        String sql = "SELECT cpf, nome, email, sexo, data_nascimento"
+                    + "FROM empresa.pessoa"
+                    + "WHERE cpf = ?j";
+        return true;
+        
+    }
+    
+    public boolean adicionarFuncionario_JáCliente(String cpf, String Cargo, Float Salario, String g_cpf){
+        
+        String sql = "INSERT INTO empresa.funcionario (funcionario_cpf, salario, cargo, gerente_cpf) VALUES (?, ?, ?, ?)";
+        
+        try(PreparedStatement stmt = c.prepareStatement(sql)){
+            stmt.setString(1, cpf);
+            stmt.setString(2, Cargo);
+            stmt.setFloat(3, Salario);
+            stmt.setString(4, g_cpf);
+            stmt.executeUpdate();
+            
+            return true;
+            
+        }catch(SQLException ex){
+
+            return false;
+        }
+        
+    }
+    
 }

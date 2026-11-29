@@ -7,6 +7,7 @@ package control;
 import DAO.FuncionarioDAO;
 import java.util.List;
 import model.Funcionario;
+import model.Pessoa;
 
 public class FuncionarioControl {
     private FuncionarioDAO dao;
@@ -30,5 +31,19 @@ public class FuncionarioControl {
         return dao.excluirFuncionario(cpf);
     }
     
+    public boolean adicionarFuncionario_NovaPessoa(Pessoa p, Funcionario f){
+        
+        return dao.adicionarFuncionario_NovaPessoa(p,f);
+    }
+    
+    public boolean adicionarFuncionario_JáCliente(String cpf, String Cargo, Float Salario, String gerente_cpf){
+        
+        return dao.adicionarFuncionario_JáCliente(cpf, Cargo, Salario, gerente_cpf);
+    }
+    
+    public boolean existenciaFuncionario(String cpf){
+        
+        return dao.existe_emCliente(cpf);
+    }
     
 }

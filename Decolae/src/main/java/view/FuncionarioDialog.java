@@ -20,7 +20,7 @@ public class FuncionarioDialog extends javax.swing.JDialog {
         getContentPane().setBackground(new java.awt.Color(255, 255, 255)); 
         estilizarComponentes();
         
-        jTextAreaCPF.setEditable(false);
+        jTextFieldCPF.setEditable(false);
 
         setLocationRelativeTo(frameTelas);
     }
@@ -29,48 +29,36 @@ public class FuncionarioDialog extends javax.swing.JDialog {
         this.funcionarioEmEdicao = f;
 
         if (f == null) {
-            jTextAreaCPF.setText("");
-            jTextAreaNome.setText("");
-            jTextAreaDataNasc.setText("");
-            jTextAreaSexo.setText("");
-            jTextAreaEmail.setText("");
-            jTextAreaCargo.setText("");
-            jTextAreaSalario.setText(""); 
+            jTextFieldCPF.setText("");
+            jTextFieldNome.setText("");
+            jTextFieldDataNasc.setText("");
+            jTextFieldSexo.setText("");
+            jTextFieldEmail.setText("");
+            jTextFieldCargo.setText("");
+            jTextFieldSalario.setText(""); 
             return;
         }
 
-        jTextAreaCPF.setText(f.getCpf());
-        jTextAreaNome.setText(f.getNome());
+        jTextFieldCPF.setText(f.getCpf());
+        jTextFieldNome.setText(f.getNome());
 
         if (f.getDataNascimento() != null) {
             java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
-            jTextAreaDataNasc.setText(sdf.format(f.getDataNascimento()));
+            jTextFieldDataNasc.setText(sdf.format(f.getDataNascimento()));
         } else {
-            jTextAreaDataNasc.setText("");
+            jTextFieldDataNasc.setText("");
         }
 
-        jTextAreaSexo.setText(f.getSexo());
-        jTextAreaEmail.setText(f.getEmail());
-        jTextAreaCargo.setText(f.getCargo());
-        jTextAreaSalario.setText(String.valueOf(f.getSalario())); 
+        jTextFieldSexo.setText(f.getSexo());
+        jTextFieldEmail.setText(f.getEmail());
+        jTextFieldCargo.setText(f.getCargo());
+        jTextFieldSalario.setText(String.valueOf(f.getSalario())); 
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         Titulo = new javax.swing.JButton();
-        jScrollPane12 = new javax.swing.JScrollPane();
-        jTextAreaDataNasc = new javax.swing.JTextArea();
-        jScrollPane11 = new javax.swing.JScrollPane();
-        jTextAreaSalario = new javax.swing.JTextArea();
-        jScrollPane10 = new javax.swing.JScrollPane();
-        jTextAreaSexo = new javax.swing.JTextArea();
-        jScrollPane9 = new javax.swing.JScrollPane();
-        jTextAreaEmail = new javax.swing.JTextArea();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTextAreaNome = new javax.swing.JTextArea();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextAreaCPF = new javax.swing.JTextArea();
         jButtonCargo = new javax.swing.JButton();
         jButtonEmail = new javax.swing.JButton();
         jButtonCPF = new javax.swing.JButton();
@@ -80,8 +68,13 @@ public class FuncionarioDialog extends javax.swing.JDialog {
         VoltarButton = new javax.swing.JButton();
         SalvarButton = new javax.swing.JButton();
         SalarioButton = new javax.swing.JButton();
-        jScrollPane13 = new javax.swing.JScrollPane();
-        jTextAreaCargo = new javax.swing.JTextArea();
+        jTextFieldNome = new javax.swing.JTextField();
+        jTextFieldCPF = new javax.swing.JTextField();
+        jTextFieldDataNasc = new javax.swing.JTextField();
+        jTextFieldSexo = new javax.swing.JTextField();
+        jTextFieldEmail = new javax.swing.JTextField();
+        jTextFieldCargo = new javax.swing.JTextField();
+        jTextFieldSalario = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -92,30 +85,6 @@ public class FuncionarioDialog extends javax.swing.JDialog {
                 TituloActionPerformed(evt);
             }
         });
-
-        jTextAreaDataNasc.setColumns(20);
-        jTextAreaDataNasc.setRows(5);
-        jScrollPane12.setViewportView(jTextAreaDataNasc);
-
-        jTextAreaSalario.setColumns(20);
-        jTextAreaSalario.setRows(5);
-        jScrollPane11.setViewportView(jTextAreaSalario);
-
-        jTextAreaSexo.setColumns(20);
-        jTextAreaSexo.setRows(5);
-        jScrollPane10.setViewportView(jTextAreaSexo);
-
-        jTextAreaEmail.setColumns(20);
-        jTextAreaEmail.setRows(5);
-        jScrollPane9.setViewportView(jTextAreaEmail);
-
-        jTextAreaNome.setColumns(20);
-        jTextAreaNome.setRows(5);
-        jScrollPane2.setViewportView(jTextAreaNome);
-
-        jTextAreaCPF.setColumns(20);
-        jTextAreaCPF.setRows(5);
-        jScrollPane1.setViewportView(jTextAreaCPF);
 
         jButtonCargo.setText("Cargo");
         jButtonCargo.addActionListener(new java.awt.event.ActionListener() {
@@ -165,10 +134,6 @@ public class FuncionarioDialog extends javax.swing.JDialog {
 
         SalarioButton.setText("Salário");
 
-        jTextAreaCargo.setColumns(20);
-        jTextAreaCargo.setRows(5);
-        jScrollPane13.setViewportView(jTextAreaCargo);
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -179,38 +144,28 @@ public class FuncionarioDialog extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(24, 24, 24)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jButtonCargo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButtonEmail, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButtonSexo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(NomeButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButtonCPF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(data_nascButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(SalarioButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(23, 23, 23)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(156, 156, 156)
                         .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(SalvarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButtonCargo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButtonEmail, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButtonSexo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(NomeButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButtonCPF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(data_nascButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(SalarioButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 470, Short.MAX_VALUE)
-                                    .addComponent(jScrollPane2)))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                        .addComponent(jScrollPane10, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 470, Short.MAX_VALUE)
-                                        .addComponent(jScrollPane13, javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(jScrollPane11, javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(jScrollPane9, javax.swing.GroupLayout.Alignment.LEADING)))))
-                        .addGap(16, 16, 16))))
+                        .addComponent(SalvarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextFieldNome)
+                    .addComponent(jTextFieldCPF)
+                    .addComponent(jTextFieldDataNasc)
+                    .addComponent(jTextFieldSexo)
+                    .addComponent(jTextFieldEmail)
+                    .addComponent(jTextFieldCargo)
+                    .addComponent(jTextFieldSalario, javax.swing.GroupLayout.DEFAULT_SIZE, 456, Short.MAX_VALUE))
+                .addContainerGap(25, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -219,40 +174,37 @@ public class FuncionarioDialog extends javax.swing.JDialog {
                 .addComponent(Titulo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(NomeButton, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                    .addComponent(jTextFieldNome)
+                    .addComponent(NomeButton, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButtonCPF, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jTextFieldCPF)
+                    .addComponent(jButtonCPF, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(data_nascButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jTextFieldDataNasc)
+                    .addComponent(data_nascButton, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButtonSexo, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane10, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jTextFieldSexo)
+                    .addComponent(jButtonSexo, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButtonEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jTextFieldEmail)
+                    .addComponent(jButtonEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButtonCargo, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane13, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButtonCargo, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+                    .addComponent(jTextFieldCargo))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(SalarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane11, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(SalvarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap())))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(SalarioButton, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+                    .addComponent(jTextFieldSalario))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(SalvarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
         );
 
         pack();
@@ -285,14 +237,14 @@ public class FuncionarioDialog extends javax.swing.JDialog {
     private void SalvarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalvarButtonActionPerformed
         Funcionario f = new Funcionario();
         f.setCpf(this.funcionarioEmEdicao.getCpf()); 
-        f.setNome(jTextAreaNome.getText().trim());
-        f.setEmail(jTextAreaEmail.getText().trim());
-        f.setSexo(jTextAreaSexo.getText().trim());
-        f.setCargo(jTextAreaCargo.getText().trim());
+        f.setNome(jTextFieldNome.getText().trim());
+        f.setEmail(jTextFieldEmail.getText().trim());
+        f.setSexo(jTextFieldSexo.getText().trim());
+        f.setCargo(jTextFieldCargo.getText().trim());
 
         // Conversão da Data
         try {
-            String dataStr = jTextAreaDataNasc.getText().trim();
+            String dataStr = jTextFieldDataNasc.getText().trim();
             java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
             sdf.setLenient(false); 
 
@@ -301,18 +253,18 @@ public class FuncionarioDialog extends javax.swing.JDialog {
 
         } catch (java.text.ParseException ex) {
             javax.swing.JOptionPane.showMessageDialog(this, "Data inválida! O formato correto é dd/MM/yyyy.");
-            jTextAreaDataNasc.requestFocus();
+            jTextFieldDataNasc.requestFocus();
             return; 
         }
 
         // Conversão do Salário
         try {
-            String salarioStr = jTextAreaSalario.getText().trim().replace(",", ".");
+            String salarioStr = jTextFieldSalario.getText().trim().replace(",", ".");
             if (salarioStr.isEmpty()) throw new NumberFormatException();
             f.setSalario(Float.parseFloat(salarioStr));
         } catch (NumberFormatException ex) {
             javax.swing.JOptionPane.showMessageDialog(this, "Salário inválido!");
-            jTextAreaSalario.requestFocus();
+            jTextFieldSalario.requestFocus();
             return; 
         }
 
@@ -347,10 +299,10 @@ public class FuncionarioDialog extends javax.swing.JDialog {
             btn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         }
 
-        javax.swing.JTextArea[] campos = {
-            jTextAreaNome, jTextAreaCPF, jTextAreaDataNasc, jTextAreaSexo, jTextAreaEmail, jTextAreaCargo, jTextAreaSalario
+        javax.swing.JTextField[] campos = {
+            jTextFieldNome, jTextFieldCPF, jTextFieldDataNasc, jTextFieldSexo, jTextFieldEmail, jTextFieldCargo, jTextFieldSalario
         };
-        for (javax.swing.JTextArea campo : campos) {
+        for (javax.swing.JTextField campo : campos) {
             campo.setBackground(new java.awt.Color(248, 250, 252));
             campo.setForeground(new java.awt.Color(15, 23, 42));
             campo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
@@ -423,19 +375,12 @@ public class FuncionarioDialog extends javax.swing.JDialog {
     private javax.swing.JButton jButtonCargo;
     private javax.swing.JButton jButtonEmail;
     private javax.swing.JButton jButtonSexo;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane10;
-    private javax.swing.JScrollPane jScrollPane11;
-    private javax.swing.JScrollPane jScrollPane12;
-    private javax.swing.JScrollPane jScrollPane13;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane9;
-    private javax.swing.JTextArea jTextAreaCPF;
-    private javax.swing.JTextArea jTextAreaCargo;
-    private javax.swing.JTextArea jTextAreaDataNasc;
-    private javax.swing.JTextArea jTextAreaEmail;
-    private javax.swing.JTextArea jTextAreaNome;
-    private javax.swing.JTextArea jTextAreaSalario;
-    private javax.swing.JTextArea jTextAreaSexo;
+    private javax.swing.JTextField jTextFieldCPF;
+    private javax.swing.JTextField jTextFieldCargo;
+    private javax.swing.JTextField jTextFieldDataNasc;
+    private javax.swing.JTextField jTextFieldEmail;
+    private javax.swing.JTextField jTextFieldNome;
+    private javax.swing.JTextField jTextFieldSalario;
+    private javax.swing.JTextField jTextFieldSexo;
     // End of variables declaration//GEN-END:variables
 }

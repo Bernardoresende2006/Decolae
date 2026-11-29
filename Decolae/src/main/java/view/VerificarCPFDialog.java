@@ -12,7 +12,7 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
     private FrameTelas frameTelas;
     private Funcionario funcionarioEmEdicao;
     private CadastrarFuncDialog cadastrarFuncionarioDialog;
-    public int verificator;
+    public int verificator = 0;
     /**
      * Creates new form FuncionarioDialog
      */
@@ -31,22 +31,24 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
         this.funcionarioEmEdicao = f;
 
         if (f == null) {
-            jTextAreaCPF.setText("");
+            jTextFieldCPF.setText("");
             return;
         }
 
-        jTextAreaCPF.setText(f.getCpf());
+        jTextFieldCPF.setText(f.getCpf());
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jTextField1 = new javax.swing.JTextField();
         Titulo = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextAreaCPF = new javax.swing.JTextArea();
         jButtonCPF = new javax.swing.JButton();
         VoltarButton = new javax.swing.JButton();
         ConfirmarButton = new javax.swing.JButton();
+        jTextFieldCPF = new javax.swing.JTextField();
+
+        jTextField1.setText("jTextField1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -57,10 +59,6 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
                 TituloActionPerformed(evt);
             }
         });
-
-        jTextAreaCPF.setColumns(20);
-        jTextAreaCPF.setRows(5);
-        jScrollPane1.setViewportView(jTextAreaCPF);
 
         jButtonCPF.setText("CPF:");
         jButtonCPF.addActionListener(new java.awt.event.ActionListener() {
@@ -91,13 +89,13 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(ConfirmarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
                         .addComponent(jButtonCPF, javax.swing.GroupLayout.DEFAULT_SIZE, 81, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 291, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jTextFieldCPF, javax.swing.GroupLayout.PREFERRED_SIZE, 291, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(ConfirmarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(22, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(97, 97, 97)
@@ -110,9 +108,9 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
                 .addGap(20, 20, 20)
                 .addComponent(Titulo)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButtonCPF, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButtonCPF, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
+                    .addComponent(jTextFieldCPF))
                 .addGap(32, 32, 32)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -137,7 +135,7 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_VoltarButtonActionPerformed
 
     private void ConfirmarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ConfirmarButtonActionPerformed
-        String f = jTextAreaCPF.getText().trim(); 
+        String f = jTextFieldCPF.getText().trim(); 
 
         control.FuncionarioControl control = new control.FuncionarioControl();
         boolean ExisteFuncionario = control.existenciaFuncionario(f);
@@ -155,6 +153,7 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
         javax.swing.JButton[] botoesLabel = {
             jButtonCPF
         };
+        
         for (javax.swing.JButton btn : botoesLabel) {
             btn.setFont(fonteLabel);
             btn.setForeground(corLabel);
@@ -165,16 +164,16 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
             btn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         }
 
-        javax.swing.JTextArea[] campos = {
-            jTextAreaCPF
+        javax.swing.JTextField[] campos = {
+            jTextFieldCPF
         };
-        for (javax.swing.JTextArea campo : campos) {
+        for (javax.swing.JTextField campo : campos) {
             campo.setBackground(new java.awt.Color(248, 250, 252));
             campo.setForeground(new java.awt.Color(15, 23, 42));
             campo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
             campo.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12)); // Margem interna
             campo.putClientProperty("FlatLaf.style",
-                "arc: 12; borderColor: #CBD5E1; focusedBorderColor: #0284C7; borderWidth: 1; focusWidth: 2; margin: 0,12,0,12");
+                "borderColor: #CBD5E1; focusedBorderColor: #0284C7; borderWidth: 1; focusWidth: 2; margin: 0,12,0,12");
         }
 
         VoltarButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -194,6 +193,9 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
         Titulo.setContentAreaFilled(false);
         Titulo.setBorderPainted(false);
         Titulo.setFocusPainted(false);
+        
+        jTextFieldCPF.putClientProperty("JTextField.placeholderText", "Digite o CPF");
+        
     }
     public static void main(String args[]) {
         
@@ -234,7 +236,7 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
     private javax.swing.JButton Titulo;
     private javax.swing.JButton VoltarButton;
     private javax.swing.JButton jButtonCPF;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextAreaCPF;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextFieldCPF;
     // End of variables declaration//GEN-END:variables
 }

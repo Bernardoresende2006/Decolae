@@ -300,6 +300,13 @@ public class LoginPanel extends javax.swing.JPanel {
         Pessoa pessoaResultado = control.verificaLogin(pessoaEntrada);
         
         if(pessoaResultado != null){
+            for (java.awt.Component comp : this.frameTelas.getContentPane().getComponents()) {
+                if (comp instanceof ContaPanel) {
+                    this.frameTelas.remove(comp);
+                    break;
+                }
+            }
+
             JPanel contaPanel = new ContaPanel(this.frameTelas, pessoaResultado);
             this.frameTelas.add(contaPanel, "contaPanel");
             

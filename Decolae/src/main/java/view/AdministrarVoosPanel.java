@@ -197,7 +197,6 @@ public class AdministrarVoosPanel extends JPanel {
         JLabel titulo = criarTitulo("Voos cadastrados");
         painel.add(titulo, BorderLayout.NORTH);
 
-        // A tabela é preenchida por atualizarTabela()
         JScrollPane tabelaScroll = new JScrollPane(tabelaVoos);
         tabelaScroll.setBorder(
             BorderFactory.createLineBorder(new Color(51, 65, 85))
@@ -297,7 +296,7 @@ public class AdministrarVoosPanel extends JPanel {
 
     private <T> void carregarCombo(JComboBox<T> combo, String placeholder, List<T> itens) {
         combo.removeAllItems();
-        combo.addItem(null);                 // posição 0 = "nada selecionado"
+        combo.addItem(null);               
         for (T item : itens) combo.addItem(item);
 
         combo.setRenderer(new DefaultListCellRenderer() {
@@ -305,7 +304,13 @@ public class AdministrarVoosPanel extends JPanel {
             public java.awt.Component getListCellRendererComponent(JList<?> list, Object value,
                     int index, boolean isSelected, boolean cellHasFocus) {
                 super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                if (value == null) setText(placeholder);   // mostra o texto no lugar do null
+               
+                if (value == null) {
+                    setText(placeholder);
+                } else if (value instanceof Funcionario) {
+                    Funcionario f = (Funcionario) value;
+                    setText(f.getNome() + " - CPF: " + f.getCpf());
+                }
                 return this;
             }
         });

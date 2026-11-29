@@ -7,9 +7,11 @@ import model.Pessoa;
 
 public class PessoaControl {
     private PessoaDAO dao;
+    private ClienteControl clienteControl;
     
     public PessoaControl(){
-        dao = new PessoaDAO();
+        this.dao = new PessoaDAO();
+        this.clienteControl = new ClienteControl();
     }
     
     public Pessoa verificaLogin(Pessoa pessoaEntrada){
@@ -110,10 +112,16 @@ public class PessoaControl {
                 return "Este email já está em uso.";
             }
             
-            if(dao.salvar(pessoa)) return "Cadastro realizado.";
+            if(dao.salvar(pessoa)){
+                
+                if(clienteControl.cadastrarCliente(pessoa.getCpf())){
+                    return "Cadastro realizado.";         
+                }
+                return "Erro ao vincular como cliente";
+            }
             return "Erro ao cadastrar.";
         }
-        
         return resposta;
+        
     }
 }

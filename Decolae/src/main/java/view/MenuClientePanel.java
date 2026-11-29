@@ -755,7 +755,7 @@ public class MenuClientePanel extends javax.swing.JPanel {
                     this.cardLayoutHorario.show(jPanel4, "vazio");
                     this.horarioSelecionado = null;
                 }else{
-                    JOptionPane.showMessageDialog(null, "Algo deu errado na operação de compra!", "", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(null, "Algo deu errado na operação de compra! Provavelmente sua conta não está registrada como Cliente!!!", "", JOptionPane.ERROR_MESSAGE);
                 }               
             } else {
                 javax.swing.JOptionPane.showMessageDialog(this, "Operação de pagamento cancelada.", "Aviso", javax.swing.JOptionPane.INFORMATION_MESSAGE);

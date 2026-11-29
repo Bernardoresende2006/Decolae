@@ -130,4 +130,22 @@ public class PessoaDAO {
         }
     }
     
+    public boolean existeEmail(String email){
+        
+        String sql = "SELECT 1 FROM empresa.pessoa WHERE LOWER(email) = LOWER(?)";
+        
+        try(PreparedStatement stmt = c.prepareStatement(sql)){
+            stmt.setString(1, email.trim());
+            
+            try(ResultSet tabelaResultado = stmt.executeQuery()){
+                
+                return tabelaResultado.next();
+            }
+            
+        }catch(SQLException ex){
+
+            return false;
+        }
+    }
+    
 }

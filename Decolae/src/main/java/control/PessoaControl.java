@@ -106,8 +106,12 @@ public class PessoaControl {
         
         if(resposta.equals("OK")){
             
-            if(dao.salvar(pessoa)) return "Cadastro realizado";
-            return "Erro ao cadastrar";
+            if(dao.existeEmail(pessoa.getEmail())){
+                return "Este email já está em uso.";
+            }
+            
+            if(dao.salvar(pessoa)) return "Cadastro realizado.";
+            return "Erro ao cadastrar.";
         }
         
         return resposta;

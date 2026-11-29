@@ -130,25 +130,6 @@ public class PessoaDAO {
         }
     }
     
-    public boolean existeEmail(String email, String cpf){
-        
-        String sql = "SELECT 1 FROM empresa.pessoa WHERE LOWER(email) = LOWER(?) AND cpf <> ?";
-        
-        try(PreparedStatement stmt = c.prepareStatement(sql)){
-            stmt.setString(1, email.trim());
-            stmt.setString(2, cpf);
-            
-            try(ResultSet tabelaResultado = stmt.executeQuery()){
-                
-                return tabelaResultado.next();
-            }
-            
-        }catch(SQLException ex){
-
-            return false;
-        }
-    }
-    
     public boolean existeEmFuncionario(String cpf){
         
         String sql = "SELECT 1 FROM empresa.funcionario WHERE funcionario_cpf = ?";

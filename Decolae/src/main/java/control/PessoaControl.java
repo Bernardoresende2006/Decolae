@@ -113,11 +113,6 @@ public class PessoaControl {
                 return "Conta já existe nesse cpf.";
             }
             
-            if(dao.existeEmail(pessoa.getEmail().trim(), pessoa.getCpf())){
-                
-                return "Email já em uso.";
-            }
-            
             if(dao.existeEmFuncionario(pessoa.getCpf())){
                 
                 if(dao.atualizar(pessoa)){

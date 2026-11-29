@@ -33,6 +33,7 @@ public class MenuClientePanel extends javax.swing.JPanel {
     private LocalTime horarioSelecionado;
     private boolean flagSelecionar;
     private JButton contaBtn;
+    private JButton passagensBtn;
     
     private final Color FUNDO = new Color(11, 18, 32);
     private final Color AZUL = new Color(8, 126, 189);
@@ -61,7 +62,7 @@ public class MenuClientePanel extends javax.swing.JPanel {
     private void minhasConfiguracoes() {
         this.jPanel2.setLayout(new MigLayout("fill, insets 0 24 0 24", "[180!][grow, center][180!]"));
         this.jPanel2.removeAll();
-        this.jPanel2.add(new JLabel());
+        this.jPanel2.add(this.passagensBtn, "left");
         this.jPanel2.add(this.tituloLabel, "center");
         this.jPanel2.add(this.contaBtn, "right");
 
@@ -225,14 +226,13 @@ public class MenuClientePanel extends javax.swing.JPanel {
         this.flagSelecionar = false;
         
         this.contaBtn = new JButton("Conta");
+        this.passagensBtn = new JButton("Passagens");
     }
     
     private void estilizarComponentes() {
 
-       // Fundo principal
        this.jPanel1.setBackground(FUNDO);
-
-       // Cabeçalho
+       
        this.jPanel2.setBackground(FUNDO);
        this.jPanel3.setBackground(CIANO);
 
@@ -243,8 +243,7 @@ public class MenuClientePanel extends javax.swing.JPanel {
        this.tituloLabel.setText(
            "<html>DECOLA<font color='#38BDF8'>Ê</font></html>"
        );
-
-       // Textos dos campos
+       
        this.jLabel2.setFont(
            new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14)
        );
@@ -254,8 +253,7 @@ public class MenuClientePanel extends javax.swing.JPanel {
            new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14)
        );
        this.jLabel3.setForeground(BRANCO);
-
-       // Campos de origem e destino
+       
        String estiloCombo =
            "background: #BEBEBE; " +
            "foreground: #000000; " +
@@ -274,21 +272,18 @@ public class MenuClientePanel extends javax.swing.JPanel {
 
        origemCombo.putClientProperty("FlatLaf.style", estiloCombo);
        destinoCombo.putClientProperty("FlatLaf.style", estiloCombo);
-
-       // Área de horários e assentos
+       
        this.jPanel4.setBackground(FUNDO);
        this.fundoPoltronaPanel.setBackground(FUNDO);
        this.painelAssentos.setBackground(FUNDO);
        this.horariosScrollPanel.setBackground(FUNDO);
        this.horariosScrollPanel.getViewport().setBackground(FUNDO);
-
-       // Botões
+       
        estilizarBotao(voltarBtn);
        estilizarBotao(selecionarBtn);
        estilizarBotao(comprarPassagemBtn);
        estilizarBotao(cancelarBtn);
-
-       // Botão Conta
+       
        this.contaBtn.setCursor(
            new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR)
        );
@@ -302,6 +297,21 @@ public class MenuClientePanel extends javax.swing.JPanel {
 
        this.contaBtn.addActionListener(e -> {
            frameTelas.trocarTela("contaPanel");
+       });
+       
+       this.passagensBtn.setCursor(
+           new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR)
+       );
+
+       this.passagensBtn.putClientProperty(
+           "FlatLaf.style",
+           "arc: 999; background: #0284C7; foreground: #FFFFFF; " +
+           "borderWidth: 0; hoverBackground: #0369A1; " +
+           "pressedBackground: #075985; font: bold 13; margin: 7,18,7,18"
+       );
+
+       this.passagensBtn.addActionListener(e -> {
+           frameTelas.trocarTela("PassagensPanel");
        });
    }
 

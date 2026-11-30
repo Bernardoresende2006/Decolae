@@ -148,7 +148,9 @@
         </Container>
         <Component class="javax.swing.JTextField" name="jTextField1">
           <Properties>
-            <Property name="text" type="java.lang.String" value="                    CPF do Funcion&#xe1;rio                    |                              Nome                              |                        Cargo                         |                                        Sal&#xe1;rio "/>
+            <Property name="text" type="java.lang.String" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+              <Connection code="&quot;                   CPF do Funcion&#xe1;rio                          Nome                                         Cargo                                         Sal&#xe1;rio &quot;" type="code"/>
+            </Property>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTextField1ActionPerformed"/>

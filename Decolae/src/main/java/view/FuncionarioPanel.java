@@ -153,7 +153,7 @@ public class FuncionarioPanel extends javax.swing.JPanel {
         jList2.setModel(new DefaultListModel<Funcionario>());
         jScrollPane2.setViewportView(jList2);
 
-        jTextField1.setText("                    CPF do Funcionário                    |                              Nome                              |                        Cargo                         |                                        Salário ");
+        jTextField1.setText("                   CPF do Funcionário                          Nome                                         Cargo                                         Salário ");
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         VoltarButton.setText("Voltar");

@@ -6,6 +6,7 @@ package model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Date;
 
 public class Voo {
 
@@ -26,7 +27,16 @@ public class Voo {
 
     public Voo() {}
 
-
+    public Voo(String admCpf, int idAeronave, LocalDate data, String origem, String destino, LocalTime horaPartida, LocalTime horaChegada) {
+        this.admCpf = admCpf;
+        this.idAeronave = idAeronave;
+        this.data = data;
+        this.origem = origem;
+        this.destino = destino;
+        this.horaPartida = horaPartida;
+        this.horaChegada = horaChegada;
+    }
+   
     public int getNumVoo() { return numVoo; }
     public void setNumVoo(int numVoo) { this.numVoo = numVoo; }
 

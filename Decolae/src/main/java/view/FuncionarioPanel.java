@@ -102,7 +102,7 @@ public class FuncionarioPanel extends javax.swing.JPanel {
         // Lista de funcionários
         this.jList2.setBackground(FUNDO_CARD);
         this.jList2.setForeground(BRANCO);
-        this.jList2.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        this.jList2.setFont(new Font("Monospaced", Font.BOLD, 14)); 
         this.jList2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         this.jList2.setFixedCellHeight(44);
         this.jList2.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
@@ -219,7 +219,7 @@ public class FuncionarioPanel extends javax.swing.JPanel {
         jList2.setModel(new DefaultListModel<Funcionario>());
         jScrollPane2.setViewportView(jList2);
 
-        jTextField1.setText("                   CPF do Funcionário                          Nome                            Cargo                         Salário ");
+        jTextField1.setText("                 CPF do Funcionário                        Nome                                Cargo                              Salário ");
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         VoltarButton.setText("Voltar");

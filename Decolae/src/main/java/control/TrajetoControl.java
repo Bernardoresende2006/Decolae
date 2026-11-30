@@ -4,10 +4,27 @@
  */
 package control;
 
-/**
- *
- * @author bernardo
- */
+import DAO.TrajetoDAO;
+import java.util.List;
+import model.Trajeto;
+
 public class TrajetoControl {
+    
+    private TrajetoDAO dao;
+    
+    public TrajetoControl(){
+        
+        dao = new TrajetoDAO();
+    }
+    
+    public List<Trajeto> todosTrajetos(){
+        
+        return dao.listarTrajetos();
+    }
+    
+    public boolean atualizar(Trajeto a, Trajeto n){
+        
+        return dao.atualizarTrajeto(a, n);
+    }
     
 }

@@ -8,10 +8,10 @@ import java.time.LocalTime;
 
 public class Trajeto {
 
-    private String origem;
-    private String destino;
-    private LocalTime horaPartida;
-    private LocalTime horaChegada;
+    protected String origem;
+    protected String destino;
+    protected LocalTime horaPartida;
+    protected LocalTime horaChegada;
 
     public Trajeto() {}
 
@@ -36,6 +36,6 @@ public class Trajeto {
 
     @Override
     public String toString() {
-        return origem + " → " + destino + "  (" + horaPartida + " - " + horaChegada + ")";
+        return String.format("              %-20s →       %-20s               (%s - %s)", getOrigem(), getDestino(), getHoraPartida(), getHoraChegada());
     }
 }

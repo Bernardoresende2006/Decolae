@@ -74,6 +74,6 @@ public class Funcionario extends Pessoa {
     
     @Override
     public String toString() {
-        return String.format("               %-25s     %-20s     %-25s     R$ %,.2f", cpf, nome, cargo, salario);
+        return String.format("            %-25s %-20s     %-25s   R$ %,.2f", cpf, nome, cargo, salario);
     }
 }

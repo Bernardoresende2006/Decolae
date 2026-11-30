@@ -26,7 +26,7 @@ public class TrajetoPanel extends javax.swing.JPanel {
     private TrajetoControl control;
 //    private List<Funcionario> listaFuncionarios;
     private Trajeto trajetoSelecionado;
-//    private FuncionarioDialog funcionarioDialog;
+    private TrajetoDialog trajetoDialog;
 //    private VerificarCPFDialog verifycpfDialog;
 //    private CadastrarFuncDialog cadastrarFuncionarioDialog;
     
@@ -39,36 +39,37 @@ public class TrajetoPanel extends javax.swing.JPanel {
     public TrajetoPanel(FrameTelas frameTelas){
         this.frameTelas = frameTelas;
         initComponents();
-//        inicializarVariaveis();
+        inicializarVariaveis();
         this.control = new TrajetoControl(); 
         estilizarComponentes();
-//        carregarFuncionarios();
+        
+        carregarTrajetos();
     }
     
-//    public void inicializarVariaveis(){
-//        this.funcionarioDialog = new FuncionarioDialog(this.frameTelas, true);
+    public void inicializarVariaveis(){
+        this.trajetoDialog = new TrajetoDialog(this.frameTelas, true);
 //        this.verifycpfDialog = new VerificarCPFDialog(this.frameTelas, true);
 //        this.cadastrarFuncionarioDialog = new CadastrarFuncDialog(this.frameTelas, true);
-//    }
+    }
+    
+    public void carregarTrajetos(){
+        TrajetoDAO dao = new TrajetoDAO();
+        ArrayList<Trajeto> trajetos = dao.listarTrajetos();
+        DefaultListModel<Trajeto> model = new DefaultListModel<>();
+        for (Trajeto f : trajetos) {
+            model.addElement(f);
+        }
+
+        jList2.setModel(model);
+    }
     
     public TrajetoPanel() {
         initComponents();
-//        carregarFuncionarios();
+        carregarTrajetos();
     }
     
     public Trajeto getTrajetoSelecionado() {
         return this.trajetoSelecionado;
-    }
-    
-    public void carregarFuncionarios(){
-        TrajetoDAO dao = new TrajetoDAO();
-//        ArrayList<Trajeto> funcionarios = dao.listarFuncionarios();
-//        DefaultListModel<Trajeto> model = new DefaultListModel<>();
-//        for (Funcionario f : funcionarios) {
-//            model.addElement(f);
-//        }
-
-//        jList2.setModel(model);
     }
     
     private void estilizarComponentes() {
@@ -101,7 +102,7 @@ public class TrajetoPanel extends javax.swing.JPanel {
         // Lista de funcionários
         this.jList2.setBackground(FUNDO_CARD);
         this.jList2.setForeground(BRANCO);
-        this.jList2.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        this.jList2.setFont(new Font("Monospaced", Font.BOLD, 14)); 
         this.jList2.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         this.jList2.setFixedCellHeight(44);
         this.jList2.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
@@ -135,45 +136,6 @@ public class TrajetoPanel extends javax.swing.JPanel {
             "arc: 12; background: " + bg + "; foreground: #FFFFFF; " +
             "hoverBackground: " + hover + "; pressedBackground: " + pressed + "; borderWidth: 0"
         );
-    }
-
-    private void minhasConfiguracoes() {
-        this.setLayout(new MigLayout("fill, insets 24 48 24 48", "[grow]", "[][grow][]"));
-        this.removeAll();
-
-        // Topo centralizado
-        JPanel topoPanel = new JPanel(new MigLayout("fillx, insets 0"));
-        topoPanel.setOpaque(false);
-        topoPanel.add(this.TituloTextPanel, "center");
-        this.add(topoPanel, "growx, wrap, gapbottom 14");
-
-        // Card central com cabeçalho e lista
-        this.jPanel1.removeAll();
-        this.jPanel1.setLayout(new MigLayout("fill, insets 24 28 24 28", "[grow]", "[][][grow]"));
-
-        JLabel subtituloLista = new JLabel("Selecione um funcionário para editar ou excluir");
-        subtituloLista.setFont(new Font("SansSerif", Font.BOLD, 15));
-        subtituloLista.setForeground(CINZA);
-
-        this.jPanel1.add(subtituloLista, "wrap, gapbottom 8");
-        this.jPanel1.add(this.jTextField1, "growx, h 38!, wrap, gapbottom 8");
-        this.jPanel1.add(this.jScrollPane2, "grow");
-
-        this.add(this.jPanel1, "grow, wrap, gapbottom 16");
-
-        // Rodapé com Voltar à esquerda e ações à direita
-        JPanel rodapePanel = new JPanel(new MigLayout("fillx, insets 0", "[][grow][][][]", "[]"));
-        rodapePanel.setOpaque(false);
-        rodapePanel.add(this.VoltarButton, "w 130!, h 42!");
-        rodapePanel.add(new JLabel(), "growx");
-        rodapePanel.add(this.EditarButton, "w 130!, h 42!, gapright 10");
-        rodapePanel.add(this.ExcluirFuncionarioButton, "w 190!, h 42!, gapright 10");
-        rodapePanel.add(this.CadastrarFuncionarioButton, "w 230!, h 42!");
-
-        this.add(rodapePanel, "growx");
-
-        this.revalidate();
-        this.repaint();
     }
     
     @SuppressWarnings("unchecked")
@@ -218,7 +180,7 @@ public class TrajetoPanel extends javax.swing.JPanel {
         jList2.setModel(new DefaultListModel<Trajeto>());
         jScrollPane2.setViewportView(jList2);
 
-        jTextField1.setText("                   Cidade de Origem                          Cidade de Destino                            Horários de Partida e Chegada          ");
+        jTextField1.setText("                    Cidade de Origem        →        Cidade de Destino                    (Horários de Partida - Chegada)          ");
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         VoltarButton.setText("Voltar");
@@ -295,10 +257,10 @@ public class TrajetoPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
-        //frameTelas.trocarTela("FuncionarioDialog");
+        frameTelas.trocarTela("TrajetoDialog");
         
-//        this.funcionarioDialog.carregarFuncionarioSelecionado(this.getFuncionarioSelecionado());
-//        this.funcionarioDialog.setVisible(true);
+//        this.trajetoDialog.carregarFuncionarioSelecionado(this.getFuncionarioSelecionado());
+        this.trajetoDialog.setVisible(true);
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void VoltarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VoltarButtonActionPerformed
@@ -318,9 +280,9 @@ public class TrajetoPanel extends javax.swing.JPanel {
             return;
         }
         this.trajetoSelecionado = selecionado;
-//        this.funcionarioDialog.carregarFuncionarioSelecionado(funcionarioSelecionado);
-//        this.funcionarioDialog.setVisible(true);
-        carregarFuncionarios();
+        this.trajetoDialog.carregarTrajetoSelecionado(trajetoSelecionado);
+        this.trajetoDialog.setVisible(true);
+        carregarTrajetos();
     }//GEN-LAST:event_EditarButtonActionPerformed
 
     

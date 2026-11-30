@@ -154,7 +154,7 @@
         <Component class="javax.swing.JTextField" name="jTextField1">
           <Properties>
             <Property name="text" type="java.lang.String" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-              <Connection code="&quot;                   Cidade de Origem                          Cidade de Destino                            Hor&#xe1;rios de Partida e Chegada          &quot;" type="code"/>
+              <Connection code="&quot;                    Cidade de Origem        &#x2192;        Cidade de Destino                    (Hor&#xe1;rios de Partida - Chegada)          &quot;" type="code"/>
             </Property>
           </Properties>
           <Events>

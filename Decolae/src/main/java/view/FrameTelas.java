@@ -20,6 +20,7 @@ public class FrameTelas extends javax.swing.JFrame {
     private FuncionarioPanel funcionarioPanel;
     private TrajetoPanel trajetosPanel;
     private PassagensPanel passagensPanel;
+    private ConsultarVoosEscaladosPanel voosEscaladosPanel;
     
     public FrameTelas() {
         initComponents();        
@@ -88,6 +89,7 @@ public class FrameTelas extends javax.swing.JFrame {
         this.funcionarioPanel = new FuncionarioPanel(this);
         this.trajetosPanel = new TrajetoPanel(this);
         this.passagensPanel = new PassagensPanel(this);
+        this.voosEscaladosPanel = new ConsultarVoosEscaladosPanel(this);
 
         this.add(loginPanel, "loginPanel");
         this.add(cadastroPanel, "cadastroPanel");
@@ -100,6 +102,7 @@ public class FrameTelas extends javax.swing.JFrame {
         this.add(this.funcionarioPanel, "FuncionarioPanel");
         this.add(this.trajetosPanel, "TrajetoPanel");
         this.add(this.passagensPanel, "PassagensPanel");
+        this.add(this.voosEscaladosPanel, "VoosEscaladosPanel");
         
         this.trocarTela("loginPanel");
     }
@@ -120,6 +123,9 @@ public class FrameTelas extends javax.swing.JFrame {
         }
         if (nomeTela.equals("PassagensPanel") && this.passagensPanel != null) {
             this.passagensPanel.carregarPassagens();        
+        }
+        if (nomeTela.equals("VoosEscaladosPanel") && this.voosEscaladosPanel != null) {
+            this.voosEscaladosPanel.carregarVoosEscalados();
         }
         
         this.cardLayout.show(this.getContentPane(), nomeTela);

@@ -157,7 +157,7 @@ public class PassagensPanel extends javax.swing.JPanel {
         detalhesCard.add(this.jScrollPane7, "growx, h 46!, gapbottom 10");
         detalhesCard.add(this.jScrollPane2, "growx, h 46!, gapbottom 10");
 
-        detalhesCard.add(criarLabelCampo("Horário de Partida"));
+        detalhesCard.add(criarLabelCampo("Partida"));
         detalhesCard.add(criarLabelCampo("Horário de Chegada"));
         detalhesCard.add(this.jScrollPane5, "growx, h 46!, gapbottom 10");
         detalhesCard.add(this.jScrollPane4, "growx, h 46!, gapbottom 10");

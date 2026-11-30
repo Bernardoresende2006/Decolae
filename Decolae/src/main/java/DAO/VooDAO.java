@@ -8,6 +8,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -195,19 +197,19 @@ public class VooDAO {
     }
     
     public Voo buscarPorNumero(int numVoo) {
-    String sql = "SELECT num_voo, adm_cpf, id_aeronave, data, assentos_disponiveis, "
-               + "cidade_origem, cidade_destino, horario_partida, horario_chegada "
-               + "FROM empresa.voo WHERE num_voo = ?";
+        String sql = "SELECT num_voo, adm_cpf, id_aeronave, data, assentos_disponiveis, "
+                   + "cidade_origem, cidade_destino, horario_partida, horario_chegada "
+                   + "FROM empresa.voo WHERE num_voo = ?";
 
-    try (PreparedStatement stmt = c.prepareStatement(sql)) {
-        stmt.setInt(1, numVoo);
-        ResultSet rs = stmt.executeQuery();
-        if (rs.next()) return montarVoo(rs);
-    } catch (SQLException ex) {
-        Logger.getLogger(VooDAO.class.getName()).log(Level.SEVERE, null, ex);
+        try (PreparedStatement stmt = c.prepareStatement(sql)) {
+            stmt.setInt(1, numVoo);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) return montarVoo(rs);
+        } catch (SQLException ex) {
+            Logger.getLogger(VooDAO.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return null;
     }
-    return null;
-}
 
     public List<Funcionario> listarTripulacao(int numVoo) {
         List<Funcionario> lista = new ArrayList<>();
@@ -374,5 +376,34 @@ public class VooDAO {
         } finally {
             try { c.setAutoCommit(true); } catch (SQLException ignore) {}
         }
+    }
+    
+    public ArrayList<Voo> consultarVoosEscalados(String cpfMembro){
+        ArrayList<Voo> voosResultado = new ArrayList<>();
+        
+        String sql = "SELECT V.num_voo, V.adm_cpf, V.id_aeronave, V.data, V.cidade_origem, V.cidade_destino, V.horario_partida, V.horario_chegada "
+                + "FROM empresa.voo AS V JOIN empresa.trabalha_em AS T ON T.num_voo = V.num_voo WHERE T.mt_cpf = ?";
+        
+        try(PreparedStatement consulta = c.prepareStatement(sql)){
+            consulta.setString(1, cpfMembro);
+            
+            ResultSet resultado = consulta.executeQuery();
+            
+            while(resultado.next()){
+                Voo tempVoo = new Voo(resultado.getString("adm_cpf"), resultado.getInt("id_aeronave"),
+                        resultado.getDate("data").toLocalDate(), resultado.getString("cidade_origem"), resultado.getString("cidade_destino"), 
+                        resultado.getTime("horario_partida").toLocalTime(), resultado.getTime("horario_chegada").toLocalTime());
+                
+                tempVoo.setNumVoo(resultado.getInt("num_voo"));
+                
+                voosResultado.add(tempVoo);
+            }
+            
+        }catch(SQLException ex){
+            Logger.getLogger(VooDAO.class.getName()).log(Level.SEVERE, null, ex);
+            System.out.println("Erro: " + ex.getMessage());
+        }
+        
+        return voosResultado;
     }
 }

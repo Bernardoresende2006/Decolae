@@ -289,5 +289,13 @@ public class VooControl {
 
         return "OK";
     }
+    
+    public ArrayList<Voo> buscarVoosEscalados(String cpfMembro){
+        if(cpfMembro != null && !cpfMembro.trim().isEmpty()){
+            return this.dao.consultarVoosEscalados(cpfMembro);
+        }
+        
+        return null;
+    }
 
 }

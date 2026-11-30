@@ -105,9 +105,7 @@ public class MenuMembroPanel extends JPanel {
         sairBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
-    private void configurarTela() {
-
-        // CABEÇALHO
+    private void configurarTela() {        
         JPanel cabecalho = new JPanel(new BorderLayout());
         cabecalho.setBackground(FUNDO);
         cabecalho.setBorder(
@@ -128,7 +126,6 @@ public class MenuMembroPanel extends JPanel {
 
         add(topo, BorderLayout.NORTH);
 
-        // CONTEÚDO CENTRAL
         JPanel conteudo = new JPanel(new GridBagLayout());
         conteudo.setBackground(FUNDO);
 
@@ -148,10 +145,13 @@ public class MenuMembroPanel extends JPanel {
 
         add(conteudo, BorderLayout.CENTER);
 
-        // RODAPÉ
         sairBtn.addActionListener(e ->
             frameTelas.trocarTela("loginPanel")
         );
+        
+        voosButton.addActionListener(e -> {
+            frameTelas.trocarTela("VoosEscaladosPanel");
+        });
 
         JPanel rodape = new JPanel();
         rodape.setBackground(FUNDO);

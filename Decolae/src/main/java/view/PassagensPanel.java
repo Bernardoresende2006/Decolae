@@ -197,16 +197,28 @@ public class PassagensPanel extends javax.swing.JPanel {
     public void carregarPassagens(){
         this.passagensBuscadas.clear();
         this.passagensDefaultModelList.removeAllElements();
+        limparCamposTextArea();
         
         this.passagensBuscadas = this.control.buscarPassagensCliente(this.frameTelas.getUsuario().getCpf());
         
         if(this.passagensBuscadas != null && !this.passagensBuscadas.isEmpty()){
             for(Passagem p : this.passagensBuscadas){
-                String infoPassagem = "Passagem " + p.getOrigem() + " ---> " + p.getDestino();
+                String infoPassagem = "Passagem [" + p.getOrigem() + " ---> " + p.getDestino()+ "]";
                 this.passagensDefaultModelList.addElement(infoPassagem);
             }
         }
     }
+    
+    private void limparCamposTextArea(){
+        this.origemDestinoTArea.setText("");
+        this.numVooTArea.setText("");
+        this.portaoTArea.setText("");
+        this.horarioChegadaTArea.setText("");
+        this.horarioPartidaTArea.setText("");
+        this.numAssentoTArea.setText("");
+        this.precoTArea.setText("");
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -236,6 +248,11 @@ public class PassagensPanel extends javax.swing.JPanel {
 
         setBackground(new java.awt.Color(255, 255, 255));
 
+        passagensList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
+                passagensListValueChanged(evt);
+            }
+        });
         jScrollPane1.setViewportView(passagensList);
 
         passagensLabel.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
@@ -316,6 +333,20 @@ public class PassagensPanel extends javax.swing.JPanel {
                 .addContainerGap(7, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void passagensListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_passagensListValueChanged
+        int i = this.passagensList.getSelectedIndex();
+        if(i != -1){
+            Passagem tempPassagem = this.passagensBuscadas.get(i);
+            this.origemDestinoTArea.setText(tempPassagem.getOrigem() + " ---> " + tempPassagem.getDestino());
+            this.numVooTArea.setText(tempPassagem.getNumVoo()+"");
+            this.portaoTArea.setText(tempPassagem.getNumVoo()+"");
+            this.horarioPartidaTArea.setText(tempPassagem.getPartida()+"");
+            this.horarioChegadaTArea.setText(tempPassagem.getChegada()+"");
+            this.numAssentoTArea.setText(tempPassagem.getNumAssento()+"");
+            this.precoTArea.setText(tempPassagem.getPreco()+"");
+        }
+    }//GEN-LAST:event_passagensListValueChanged
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

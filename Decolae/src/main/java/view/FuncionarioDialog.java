@@ -140,39 +140,38 @@ public class FuncionarioDialog extends javax.swing.JDialog {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(208, 208, 208)
-                .addComponent(Titulo)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
                 .addGap(24, 24, 24)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jButtonCargo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButtonEmail, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButtonSexo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(NomeButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButtonCPF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(data_nascButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(SalarioButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(23, 23, 23)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(SalvarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jTextFieldNome)
-                    .addComponent(jTextFieldCPF)
-                    .addComponent(jTextFieldDataNasc)
-                    .addComponent(jTextFieldSexo)
-                    .addComponent(jTextFieldEmail)
-                    .addComponent(jTextFieldCargo)
-                    .addComponent(jTextFieldSalario, javax.swing.GroupLayout.DEFAULT_SIZE, 456, Short.MAX_VALUE))
-                .addContainerGap(25, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jButtonCargo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButtonEmail, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButtonSexo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(NomeButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButtonCPF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(data_nascButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(SalarioButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(23, 23, 23)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(SalvarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jTextFieldNome)
+                            .addComponent(jTextFieldCPF)
+                            .addComponent(jTextFieldDataNasc)
+                            .addComponent(jTextFieldSexo)
+                            .addComponent(jTextFieldEmail)
+                            .addComponent(jTextFieldCargo)
+                            .addComponent(jTextFieldSalario, javax.swing.GroupLayout.DEFAULT_SIZE, 456, Short.MAX_VALUE)))
+                    .addComponent(Titulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(10, 10, 10)
-                .addComponent(Titulo)
+                .addContainerGap()
+                .addComponent(Titulo, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jTextFieldNome)
@@ -282,54 +281,82 @@ public class FuncionarioDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_SalvarButtonActionPerformed
 
     private void estilizarComponentes() {
-        
-        java.awt.Font fonteLabel = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13);
-        java.awt.Color corLabel = new java.awt.Color(51, 65, 85);
-        java.awt.Color corFundoLabel = new java.awt.Color(248, 250, 252);
 
-        javax.swing.JButton[] botoesLabel = {
-            NomeButton, jButtonCPF, data_nascButton, jButtonSexo, jButtonEmail, jButtonCargo, SalarioButton
-        };
-        for (javax.swing.JButton btn : botoesLabel) {
-            btn.setFont(fonteLabel);
-            btn.setForeground(corLabel);
-            btn.setBackground(corFundoLabel);
-            btn.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10));
-            btn.setFocusPainted(false);
-            btn.setContentAreaFilled(false);
-            btn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        }
+    // === Paleta do FuncionarioPanel ===
+    final java.awt.Color FUNDO        = new java.awt.Color(11, 18, 32);
+    final java.awt.Color FUNDO_CARD   = new java.awt.Color(23, 34, 53);
+    final java.awt.Color FUNDO_HEADER = new java.awt.Color(15, 23, 42);
+    final java.awt.Color BRANCO       = java.awt.Color.WHITE;
+    final java.awt.Color CINZA        = new java.awt.Color(148, 163, 184);
 
-        javax.swing.JTextField[] campos = {
-            jTextFieldNome, jTextFieldCPF, jTextFieldDataNasc, jTextFieldSexo, jTextFieldEmail, jTextFieldCargo, jTextFieldSalario
-        };
-        for (javax.swing.JTextField campo : campos) {
-            campo.setBackground(new java.awt.Color(248, 250, 252));
-            campo.setForeground(new java.awt.Color(15, 23, 42));
-            campo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
-            campo.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12)); // Margem interna
-            campo.putClientProperty("FlatLaf.style",
-                "arc: 12; borderColor: #CBD5E1; focusedBorderColor: #0284C7; borderWidth: 1; focusWidth: 2; margin: 0,12,0,12");
-        }
+    // Fundo do dialog
+    getContentPane().setBackground(FUNDO);
 
-        VoltarButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        VoltarButton.setFocusPainted(false);
-        VoltarButton.putClientProperty("FlatLaf.style",
-            "arc: 12; background: #0284C7; foreground: #FFFFFF; borderWidth: 0; " +
-            "hoverBackground: #0369A1; pressedBackground: #075985; font: bold 14");
+    // Título com destaque azul igual ao jLabel1 do panel
+    Titulo.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 26));
+    Titulo.setForeground(FUNDO);
+    Titulo.setText("<html> <font color='#38BDF8'>Editar</font>"
+                 + " <font color='#FFFFFF'>Funcionário</font></html>");
+    Titulo.setContentAreaFilled(false);
+    Titulo.setBorderPainted(false);
+    Titulo.setFocusPainted(false);
+    Titulo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
-        SalvarButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        SalvarButton.setFocusPainted(false);
-        SalvarButton.putClientProperty("FlatLaf.style",
-            "arc: 12; background: #16A34A; foreground: #FFFFFF; borderWidth: 0; " +
-            "hoverBackground: #15803D; pressedBackground: #166534; font: bold 14");
-
-        Titulo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 24));
-        Titulo.setForeground(new java.awt.Color(15, 23, 42));
-        Titulo.setContentAreaFilled(false);
-        Titulo.setBorderPainted(false);
-        Titulo.setFocusPainted(false);
+    // Labels (representados por JButtons no design do form)
+    javax.swing.JButton[] botoesLabel = {
+        NomeButton, jButtonCPF, data_nascButton,
+        jButtonSexo, jButtonEmail, jButtonCargo, SalarioButton
+    };
+    for (javax.swing.JButton btn : botoesLabel) {
+        btn.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+        btn.setForeground(CINZA);
+        btn.setContentAreaFilled(false);
+        btn.setBorderPainted(false);
+        btn.setFocusPainted(false);
+        btn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btn.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
     }
+
+    // Campos de texto iguais ao jTextField1 do panel (header escuro + borda arredondada)
+    javax.swing.JTextField[] campos = {
+        jTextFieldNome, jTextFieldCPF, jTextFieldDataNasc,
+        jTextFieldSexo, jTextFieldEmail, jTextFieldCargo, jTextFieldSalario
+    };
+    for (javax.swing.JTextField campo : campos) {
+        campo.setBackground(FUNDO_HEADER);
+        campo.setForeground(BRANCO);
+        campo.setCaretColor(BRANCO);
+        campo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+        campo.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12));
+        campo.putClientProperty(
+            "FlatLaf.style",
+            "arc: 12; background: #0F172A; foreground: #FFFFFF; " +
+            "borderColor: #334155; focusedBorderColor: #0284C7; " +
+            "borderWidth: 1; focusWidth: 2; margin: 0,12,0,12"
+        );
+    }
+    // CPF é somente leitura mas mantém aparência (apenas cinza)
+    jTextFieldCPF.setDisabledTextColor(CINZA);
+
+    // Botões no mesmo padrão do FuncionarioPanel
+    estilizarBotao(VoltarButton, "#087EBD", "#1EA0DC", "#075985"); // azul
+    estilizarBotao(SalvarButton, "#16A34A", "#22C55E", "#15803D"); // verde
+}
+
+private void estilizarBotao(javax.swing.JButton btn,
+                            String bg, String hover, String pressed) {
+    btn.setForeground(java.awt.Color.WHITE);
+    btn.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14));
+    btn.setFocusPainted(false);
+    btn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    btn.putClientProperty(
+        "FlatLaf.style",
+        "arc: 12; background: " + bg + "; foreground: #FFFFFF; " +
+        "hoverBackground: " + hover + "; pressedBackground: " + pressed +
+        "; borderWidth: 0"
+    );
+}
+    
     public static void main(String args[]) {
         
         try {

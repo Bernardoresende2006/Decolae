@@ -33,36 +33,36 @@
                       <Component id="SalvarButton" min="-2" pref="145" max="-2" attributes="0"/>
                       <EmptySpace pref="173" max="32767" attributes="0"/>
                   </Group>
-                  <Group type="102" attributes="0">
+                  <Group type="102" alignment="1" attributes="0">
                       <Group type="103" groupAlignment="1" attributes="0">
-                          <Component id="jButtonCargo" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jButtonEmail" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jButtonSexo" alignment="0" max="32767" attributes="0"/>
-                          <Component id="NomeButton" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jButtonCPF" alignment="0" max="32767" attributes="0"/>
-                          <Component id="data_nascButton" alignment="0" max="32767" attributes="0"/>
-                          <Component id="SalarioButton" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jButtonSenha" alignment="0" max="32767" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="jTextFieldNome" max="32767" attributes="0"/>
-                          <Component id="jTextFieldCPF" max="32767" attributes="0"/>
-                          <Component id="jTextFieldDataNasc" max="32767" attributes="0"/>
-                          <Component id="jTextFieldSexo" max="32767" attributes="0"/>
-                          <Component id="jTextFieldEmail" max="32767" attributes="0"/>
-                          <Component id="jTextFieldSenha" max="32767" attributes="0"/>
-                          <Component id="jTextFieldCargo" max="32767" attributes="0"/>
-                          <Component id="jTextFieldSalario" pref="470" max="32767" attributes="0"/>
+                          <Component id="Titulo" alignment="0" max="32767" attributes="0"/>
+                          <Group type="102" attributes="0">
+                              <Group type="103" groupAlignment="1" attributes="0">
+                                  <Component id="jButtonCargo" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="jButtonEmail" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="jButtonSexo" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="NomeButton" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="jButtonCPF" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="data_nascButton" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="SalarioButton" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="jButtonSenha" alignment="0" max="32767" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="jTextFieldNome" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldCPF" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldDataNasc" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldSexo" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldEmail" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldSenha" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldCargo" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldSalario" pref="470" max="32767" attributes="0"/>
+                              </Group>
+                          </Group>
                       </Group>
                       <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
                   </Group>
               </Group>
-          </Group>
-          <Group type="102" alignment="1" attributes="0">
-              <EmptySpace max="32767" attributes="0"/>
-              <Component id="Titulo" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="189" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>

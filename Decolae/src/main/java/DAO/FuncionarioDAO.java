@@ -23,6 +23,20 @@ public class FuncionarioDAO {
         this.c = Conexao.obterConexao();
     }
     
+    public boolean existeFuncionario(String cpf){
+        
+        String sql = "SELECT funcionario_cpf FROM empresa.funcionario WHERE funcionario_cpf = ?";
+        
+        try (PreparedStatement consulta = c.prepareStatement(sql)) {
+            consulta.setString(1, cpf);
+            ResultSet resultado = consulta.executeQuery();
+            return resultado.next();
+        } catch (SQLException ex) {
+            Logger.getLogger(FuncionarioDAO.class.getName()).log(Level.SEVERE, null, ex);
+            return true; 
+        }
+    }
+    
     public ArrayList<Funcionario> listarFuncionarios(){
         
         ArrayList<Funcionario> FuncResults = new ArrayList<>();
@@ -52,7 +66,6 @@ public class FuncionarioDAO {
             }
         } catch(SQLException ex){
             Logger.getLogger(FuncionarioDAO.class.getName()).log(Level.SEVERE, null, ex);
-            System.out.println("Erro: " + ex.getMessage());
         }
         return FuncResults;
     }
@@ -140,11 +153,40 @@ public class FuncionarioDAO {
         
     }
     
-    public boolean adicionarFuncionario_NovaPessoa(Pessoa p, Funcionario f){
+    public boolean adicionarFuncionario_NovaPessoa(Pessoa p, String Cargo, Float Salario, String gerente_cpf){
               
-        String sql = "SELECT cpf, nome, email, sexo, data_nascimento"
-                    + "FROM empresa.pessoa"
-                    + "WHERE cpf = ?j";
+        String sql_pessoa = "INSERT INTO empresa.pessoa (nome, cpf, data_nascimento, sexo, email, senha) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql_funcionario = "INSERT INTO empresa.funcionario (funcionario_cpf, cargo, salario, gerente_cpf) VALUES (?, ?, ?, ?)";
+        
+        try(PreparedStatement stmt = c.prepareStatement(sql_pessoa)){
+            stmt.setString(1, p.getNome());
+            stmt.setString(2, p.getCpf());
+            java.sql.Date dataSql = (p.getDataNascimento() != null)
+            ? new java.sql.Date(p.getDataNascimento().getTime())
+            : null;
+            stmt.setDate(3, dataSql);
+            stmt.setString(4, p.getSexo());
+            stmt.setString(5, p.getEmail());
+            stmt.setString(6, p.getSenha());
+            stmt.executeUpdate();
+            
+            
+        }catch(SQLException ex){
+
+            return false;
+        }
+        try(PreparedStatement stmt = c.prepareStatement(sql_funcionario)){
+            stmt.setString(1, p.getCpf());
+            stmt.setString(2, Cargo);
+            stmt.setFloat(3, Salario);
+            stmt.setString(4, gerente_cpf);
+            stmt.executeUpdate();
+            
+            
+        }catch(SQLException ex){
+
+            return false;
+        }
         return true;
         
     }
@@ -155,8 +197,8 @@ public class FuncionarioDAO {
         
         try(PreparedStatement stmt = c.prepareStatement(sql)){
             stmt.setString(1, cpf);
-            stmt.setString(2, Cargo);
-            stmt.setFloat(3, Salario);
+            stmt.setFloat(2, Salario);
+            stmt.setString(3, Cargo);
             stmt.setString(4, g_cpf);
             stmt.executeUpdate();
             
@@ -167,6 +209,33 @@ public class FuncionarioDAO {
             return false;
         }
         
+    }
+    
+    public Pessoa pegarInfo_ClienteFunc(String cpf){
+        
+        String sql = "SELECT nome, cpf, data_nascimento, sexo, email, senha "
+                + "FROM empresa.pessoa "
+                + "WHERE cpf = ?";
+        Pessoa p = new Pessoa();
+        
+        try(PreparedStatement consulta = c.prepareStatement(sql)){
+            consulta.setString(1, cpf);
+            ResultSet resultado = consulta.executeQuery();
+            
+            if(resultado.next()){
+                p.setNome(resultado.getString("nome"));
+                p.setCpf(resultado.getString("cpf"));
+                p.setDataNascimento(resultado.getDate("data_nascimento"));
+                p.setSenha(resultado.getString("senha"));
+                p.setEmail(resultado.getString("email"));
+                p.setSexo(resultado.getString("sexo"));
+            }                 
+            
+        }catch(SQLException ex){
+
+            Logger.getLogger(FuncionarioDAO.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return p;
     }
     
 }

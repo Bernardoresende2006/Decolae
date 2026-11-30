@@ -10,6 +10,7 @@ public class FuncionarioDialog extends javax.swing.JDialog {
     
     private FrameTelas frameTelas;
     private Funcionario funcionarioEmEdicao;
+    
     /**
      * Creates new form FuncionarioDialog
      */

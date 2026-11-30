@@ -264,9 +264,12 @@ public class FuncionarioPanel extends javax.swing.JPanel {
     private void CadastrarFuncionarioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CadastrarFuncionarioButtonActionPerformed
         this.verifycpfDialog.setVisible(true);
         if(verifycpfDialog.verificator == 1){
+            cadastrarFuncionarioDialog.prepararParaFuncionarioExistente(verifycpfDialog.cpfVerificado);
             this.cadastrarFuncionarioDialog.setVisible(true);
         }
         if(verifycpfDialog.verificator == 2){
+            cadastrarFuncionarioDialog.mode = false;
+            cadastrarFuncionarioDialog.prepararParaNovoFuncionario();
             this.cadastrarFuncionarioDialog.setVisible(true);
         }
         carregarFuncionarios();

@@ -6,11 +6,13 @@ package view;
 
 import javax.swing.JOptionPane;
 import model.Funcionario;
+import model.Pessoa;
 
 public class CadastrarFuncDialog extends javax.swing.JDialog {
     
     private FrameTelas frameTelas;
     private Funcionario funcionarioEmEdicao;
+    public boolean mode, editando;
     /**
      * Creates new form FuncionarioDialog
      */
@@ -26,6 +28,8 @@ public class CadastrarFuncDialog extends javax.swing.JDialog {
 
     public void carregarFuncionarioSelecionado(Funcionario f) {
         this.funcionarioEmEdicao = f;
+        this.editando = (f != null);
+        this.mode = false;
 
         if (f == null) {
             jTextFieldCPF.setText("");
@@ -54,6 +58,54 @@ public class CadastrarFuncDialog extends javax.swing.JDialog {
         jTextFieldCargo.setText(f.getCargo());
         jTextFieldSalario.setText(String.valueOf(f.getSalario())); 
     }
+    
+    public void prepararParaFuncionarioExistente(String cpf) {
+        this.editando = false;
+        this.mode = true;
+
+        control.FuncionarioControl control = new control.FuncionarioControl();
+        Pessoa p = control.func_as_pessoa(cpf);
+
+        jTextFieldCPF.setText(p.getCpf());
+        jTextFieldNome.setText(p.getNome());
+        jTextFieldSexo.setText(p.getSexo());
+        jTextFieldEmail.setText(p.getEmail());
+        jTextFieldSenha.setText(p.getSenha());
+
+        if (p.getDataNascimento() != null) {
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+            jTextFieldDataNasc.setText(sdf.format(p.getDataNascimento()));
+        } else {
+            jTextFieldDataNasc.setText("");
+        }
+
+        jTextFieldCargo.setText("");
+        jTextFieldSalario.setText("");
+
+        setCamposPessoaEditaveis(false);
+    }
+    
+    public void prepararParaNovoFuncionario() {
+        this.editando = false;
+        this.mode = false;
+
+        carregarFuncionarioSelecionado(null); 
+        this.editando = false;                
+        this.mode = false;
+
+        setCamposPessoaEditaveis(true);
+    }
+
+
+    private void setCamposPessoaEditaveis(boolean editavel) {
+        jTextFieldNome.setEditable(editavel);
+        jTextFieldCPF.setEditable(editavel);
+        jTextFieldDataNasc.setEditable(editavel);
+        jTextFieldSexo.setEditable(editavel);
+        jTextFieldEmail.setEditable(editavel);
+        jTextFieldSenha.setEditable(editavel);
+    }
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -261,48 +313,87 @@ public class CadastrarFuncDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_CancelarButtonActionPerformed
 
     private void SalvarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalvarButtonActionPerformed
-        Funcionario f = new Funcionario();
-        f.setCpf(this.funcionarioEmEdicao.getCpf()); 
-        f.setNome(jTextFieldNome.getText().trim());
-        f.setEmail(jTextFieldEmail.getText().trim());
-        f.setSexo(jTextFieldSexo.getText().trim());
-        f.setCargo(jTextFieldCargo.getText().trim());
-
-        // Conversão da Data
-        try {
-            String dataStr = jTextFieldDataNasc.getText().trim();
-            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
-            sdf.setLenient(false); 
-
-            // O parse() retorna um java.util.Date e nós setamos no modelo
-            f.setDataNascimento(sdf.parse(dataStr)); 
-
-        } catch (java.text.ParseException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Data inválida! O formato correto é dd/MM/yyyy.");
-            jTextFieldDataNasc.requestFocus();
-            return; 
-        }
-
-        // Conversão do Salário
-        try {
-            String salarioStr = jTextFieldSalario.getText().trim().replace(",", ".");
-            if (salarioStr.isEmpty()) throw new NumberFormatException();
-            f.setSalario(Float.parseFloat(salarioStr));
-        } catch (NumberFormatException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Salário inválido!");
-            jTextFieldSalario.requestFocus();
-            return; 
-        }
-
-        // Chama a control
         control.FuncionarioControl control = new control.FuncionarioControl();
-        boolean sucesso = control.atualizar(f);
+        String cargo = jTextFieldCargo.getText().trim();
+        if (cargo.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Informe o cargo.");
+            jTextFieldCargo.requestFocus();
+            return;
+        }
+        float salario;
+        try {
+            String s = jTextFieldSalario.getText().trim().replace(",", ".");
+            if (s.isEmpty()) throw new NumberFormatException();
+            salario = Float.parseFloat(s);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Salário inválido!");
+            jTextFieldSalario.requestFocus();
+            return;
+        }
+        
+        String gerenteCpf = frameTelas.usuario.getCpf();
+        
+        boolean sucesso;
+        
+        if (editando) {
+            Funcionario f = new Funcionario();
+            f.setCpf(this.funcionarioEmEdicao.getCpf());
+            f.setNome(jTextFieldNome.getText().trim());
+            f.setEmail(jTextFieldEmail.getText().trim());
+            f.setSexo(jTextFieldSexo.getText().trim());
+            f.setCargo(cargo);
+            f.setSalario(salario);
+        
+        try {
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/mm/yyyy");
+            sdf.setLenient(false);
+            f.setDataNascimento(sdf.parse(jTextFieldDataNasc.getText().trim()));
+        } catch (java.text.ParseException ex) {
+            JOptionPane.showMessageDialog(this, "Data inválida! Use dd/mm/yyyy.");
+            jTextFieldDataNasc.requestFocus();
+            return;
+        }
+        sucesso = control.atualizar(f);
+        
+        } else if (mode) {
+            String cpf = jTextFieldCPF.getText().trim();
+            sucesso = control.adicionarFuncionario_JáCliente(cpf, cargo, salario, gerenteCpf);
+        } else {
+            Pessoa p = new Pessoa();
+            p.setNome(jTextFieldNome.getText().trim());
+            p.setCpf(jTextFieldCPF.getText().trim());
+            p.setSexo(jTextFieldSexo.getText().trim());
+            p.setEmail(jTextFieldEmail.getText().trim());
+            p.setSenha(jTextFieldSenha.getText().trim());
 
+            if(p.getNome().isEmpty()){
+                JOptionPane.showMessageDialog(this, "Preencha o nome.");
+                return;
+            }
+            if(p.getCpf().isEmpty()){
+                JOptionPane.showMessageDialog(this, "Preencha o CPF.");
+                return;
+            }
+            if(p.getEmail().isEmpty()){
+                JOptionPane.showMessageDialog(this, "Preencha o Email.");
+                return;
+            }
+            try {
+                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+                sdf.setLenient(false);
+                p.setDataNascimento(sdf.parse(jTextFieldDataNasc.getText().trim()));
+            } catch (java.text.ParseException ex) {
+                JOptionPane.showMessageDialog(this, "Data inválida! Use dd/MM/yyyy.");
+                jTextFieldDataNasc.requestFocus();
+                return;
+            }
+            sucesso = control.adicionarFuncionario_NovaPessoa(p, cargo, salario, gerenteCpf);
+        }
         if (sucesso) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Sucesso!");
+            JOptionPane.showMessageDialog(this, "Funcionário cadastrado com sucesso!");
             dispose();
         } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao atualizar.");
+            JOptionPane.showMessageDialog(this, "Erro ao cadastrar/atualizar funcionário.");
         }
     }//GEN-LAST:event_SalvarButtonActionPerformed
 
@@ -365,7 +456,7 @@ public class CadastrarFuncDialog extends javax.swing.JDialog {
         
         jTextFieldNome.putClientProperty("JTextField.placeholderText", "Digite o Nome");
         jTextFieldCPF.putClientProperty("JTextField.placeholderText", "Digite o CPF");
-        jTextFieldDataNasc.putClientProperty("JTextField.placeholderText", "Digite a Data de Nascimento no formato (dd/mm/aaaa)");
+        jTextFieldDataNasc.putClientProperty("JTextField.placeholderText", "Digite a Data de Nascimento no formato (dd/mm/yyyy)");
         jTextFieldSexo.putClientProperty("JTextField.placeholderText", "Digite o Sexo");
         jTextFieldEmail.putClientProperty("JTextField.placeholderText", "Digite o Email");
         jTextFieldSenha.putClientProperty("JTextField.placeholderText", "Digite o Senha");

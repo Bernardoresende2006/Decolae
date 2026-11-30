@@ -14,7 +14,7 @@ public class FrameTelas extends javax.swing.JFrame {
     private String telaAtual = "";
     private String telaAnterior = "loginPanel";
     private MenuClientePanel menuClientePanel;
-    private Pessoa usuario;
+    protected Pessoa usuario;
     private AeronavePanel aeronavePanel;
     private AdministrarVoosPanel administrarVoosPanel;
     private FuncionarioPanel funcionarioPanel;

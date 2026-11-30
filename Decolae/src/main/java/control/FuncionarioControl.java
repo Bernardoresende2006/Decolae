@@ -16,6 +16,11 @@ public class FuncionarioControl {
         dao = new FuncionarioDAO();
     }
     
+    public boolean existeFuncionario(String cpf){
+        
+        return dao.existeFuncionario(cpf);
+    }
+    
     public List<Funcionario> todosFuncionarios(){
         
         return dao.listarFuncionarios();
@@ -31,9 +36,9 @@ public class FuncionarioControl {
         return dao.excluirFuncionario(cpf);
     }
     
-    public boolean adicionarFuncionario_NovaPessoa(Pessoa p, Funcionario f){
+    public boolean adicionarFuncionario_NovaPessoa(Pessoa p, String Cargo, Float Salario, String gerente_cpf){
         
-        return dao.adicionarFuncionario_NovaPessoa(p,f);
+        return dao.adicionarFuncionario_NovaPessoa(p, Cargo, Salario, gerente_cpf);
     }
     
     public boolean adicionarFuncionario_JáCliente(String cpf, String Cargo, Float Salario, String gerente_cpf){
@@ -44,6 +49,11 @@ public class FuncionarioControl {
     public boolean existenciaFuncionario(String cpf){
         
         return dao.existe_emCliente(cpf);
+    }
+    
+    public Pessoa func_as_pessoa(String cpf){
+        
+        return dao.pegarInfo_ClienteFunc(cpf);
     }
     
 }

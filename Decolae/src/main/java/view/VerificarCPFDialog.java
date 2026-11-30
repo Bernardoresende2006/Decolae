@@ -12,7 +12,8 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
     private FrameTelas frameTelas;
     private Funcionario funcionarioEmEdicao;
     private CadastrarFuncDialog cadastrarFuncionarioDialog;
-    public int verificator = 0;
+    public int verificator;
+    public String cpfVerificado;
     /**
      * Creates new form FuncionarioDialog
      */
@@ -135,10 +136,28 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_VoltarButtonActionPerformed
 
     private void ConfirmarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ConfirmarButtonActionPerformed
-        String f = jTextFieldCPF.getText().trim(); 
-
+        String cpf = jTextFieldCPF.getText().trim(); 
+        
+        if (cpf.isEmpty() || cpf.length() != 11) {
+            JOptionPane.showMessageDialog(this,
+                "Informe um CPF válido.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            jTextFieldCPF.requestFocus();
+            return;
+        }
+        
         control.FuncionarioControl control = new control.FuncionarioControl();
-        boolean ExisteFuncionario = control.existenciaFuncionario(f);
+        if (control.existeFuncionario(cpf)) {
+            JOptionPane.showMessageDialog(this,
+                "Já existe um funcionário cadastrado com o CPF " + cpf + ".\n" +
+                "Informe outro CPF.",
+                "CPF já cadastrado",
+                JOptionPane.ERROR_MESSAGE);
+            jTextFieldCPF.requestFocus();
+            return;
+        }
+        this.cpfVerificado = cpf;
+        
+        boolean ExisteFuncionario = control.existenciaFuncionario(cpf);
         if(ExisteFuncionario)this.verificator = 1;
         else this.verificator = 2;
         dispose();
@@ -173,7 +192,7 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
             campo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
             campo.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12)); // Margem interna
             campo.putClientProperty("FlatLaf.style",
-                "borderColor: #CBD5E1; focusedBorderColor: #0284C7; borderWidth: 1; focusWidth: 2; margin: 0,12,0,12");
+                "arc: 12; borderColor: #CBD5E1; focusedBorderColor: #0284C7; borderWidth: 1; focusWidth: 2; margin: 0,12,0,12");
         }
 
         VoltarButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

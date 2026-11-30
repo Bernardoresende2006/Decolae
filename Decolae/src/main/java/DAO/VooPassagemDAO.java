@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.logging.Level;
@@ -117,5 +118,33 @@ public class VooPassagemDAO {
             System.out.println("Erro: " + ex.getMessage());
         }
         return false;
+    }
+    
+    public ArrayList<Passagem> buscarPassagens(String cpf){
+        ArrayList<Passagem> passagensResult = new ArrayList<>();
+        
+        String sql = "SELECT P.num_assento, P.num_voo, P.cliente_cpf, P.preco, V.cidade_origem, V.cidade_destino, P.partida, horario_chegada "
+            + "FROM empresa.passagem AS P JOIN empresa.voo AS V ON P.num_voo = V.num_voo WHERE P.cliente_cpf = ?";
+                
+        try(PreparedStatement consulta = c.prepareStatement(sql)){
+            consulta.setString(1, cpf);
+            
+            ResultSet resultado = consulta.executeQuery();
+            
+            while(resultado.next()){
+                Passagem tempPassagem = new Passagem(resultado.getInt("num_assento"), resultado.getInt("num_voo"), 
+                        resultado.getString("cliente_cpf"), resultado.getDouble("preco"), 
+                        resultado.getString("cidade_origem"), resultado.getString("cidade_destino"), 
+                        (resultado.getTimestamp("partida")).toLocalDateTime(), (resultado.getTime("horario_chegada")).toLocalTime() );
+                
+                passagensResult.add(tempPassagem);
+            }
+            
+        }catch(SQLException ex){
+            Logger.getLogger(VooPassagemDAO.class.getName()).log(Level.SEVERE, null, ex);
+            System.out.println("Erro: " + ex.getMessage());
+        }
+        
+        return passagensResult;
     }
 }

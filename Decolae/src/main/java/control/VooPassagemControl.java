@@ -44,5 +44,13 @@ public class VooPassagemControl {
         return true;
     }
     
+    public ArrayList<Passagem> buscarPassagensCliente(String cpf){
+        if(cpf != null || !cpf.trim().isEmpty()){
+            return dao.buscarPassagens(cpf);
+        }
+        
+        return null;
+    }
+    
     
 }

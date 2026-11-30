@@ -7,7 +7,9 @@ package view;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
+import java.util.ArrayList;
 import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -15,15 +17,14 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
 import net.miginfocom.swing.MigLayout;
+import model.Passagem;
+import control.VooPassagemControl;
 
 /**
  *
  * @author lflea
  */
 public class PassagensPanel extends javax.swing.JPanel {
-
-    private FrameTelas frameTelas;
-    private JButton voltarBtn;
     
     private final Color FUNDO = new Color(11, 18, 32);
     private final Color FUNDO_CARD = new Color(23, 34, 53);
@@ -31,6 +32,12 @@ public class PassagensPanel extends javax.swing.JPanel {
     private final Color CIANO = new Color(56, 189, 248);
     private final Color BRANCO = Color.WHITE;
     private final Color CINZA = new Color(148, 163, 184);
+    
+    private VooPassagemControl control;
+    private FrameTelas frameTelas;
+    private JButton voltarBtn;
+    private ArrayList<Passagem> passagensBuscadas;
+    private DefaultListModel<String> passagensDefaultModelList;
     
     public PassagensPanel(FrameTelas frameTelas) {
         initComponents();
@@ -40,8 +47,13 @@ public class PassagensPanel extends javax.swing.JPanel {
     }
 
     private void inicializacaoVariaveis(FrameTelas frameTelas) {
+        this.control = new VooPassagemControl();
+        
         this.frameTelas = frameTelas;
         this.voltarBtn = new JButton("Voltar");
+        
+        this.passagensBuscadas = new ArrayList<>();
+        this.passagensDefaultModelList = new DefaultListModel<>();
     }
     
     private void estilizarComponentes() {
@@ -111,6 +123,8 @@ public class PassagensPanel extends javax.swing.JPanel {
     }
 
     private void minhasConfiguracoes() {
+        this.passagensList.setModel(this.passagensDefaultModelList);
+        
         this.setLayout(new MigLayout("fill, insets 24 48 24 48", "[grow]", "[][grow][]"));
         this.removeAll();
 
@@ -178,6 +192,20 @@ public class PassagensPanel extends javax.swing.JPanel {
         label.setFont(new Font("SansSerif", Font.BOLD, 13));
         label.setForeground(CINZA);
         return label;
+    }
+    
+    public void carregarPassagens(){
+        this.passagensBuscadas.clear();
+        this.passagensDefaultModelList.removeAllElements();
+        
+        this.passagensBuscadas = this.control.buscarPassagensCliente(this.frameTelas.getUsuario().getCpf());
+        
+        if(this.passagensBuscadas != null && !this.passagensBuscadas.isEmpty()){
+            for(Passagem p : this.passagensBuscadas){
+                String infoPassagem = "Passagem " + p.getOrigem() + " ---> " + p.getDestino();
+                this.passagensDefaultModelList.addElement(infoPassagem);
+            }
+        }
     }
     /**
      * This method is called from within the constructor to initialize the form.

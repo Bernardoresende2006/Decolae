@@ -112,6 +112,9 @@ public class FrameTelas extends javax.swing.JFrame {
         if (nomeTela.equals("FuncionarioPanel") && this.funcionarioPanel != null) {
             this.funcionarioPanel.carregarFuncionarios();        
         }
+        if (nomeTela.equals("PassagensPanel") && this.passagensPanel != null) {
+            this.passagensPanel.carregarPassagens();        
+        }
         
         this.cardLayout.show(this.getContentPane(), nomeTela);
     }

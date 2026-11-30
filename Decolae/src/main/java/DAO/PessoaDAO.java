@@ -66,7 +66,7 @@ public class PessoaDAO {
         return null;
     }
     
-    public boolean salvar(Pessoa pessoa){
+    public int salvar(Pessoa pessoa){
         
         String sql = "INSERT INTO empresa.pessoa (cpf, nome, email, senha, endereco, data_nascimento, sexo) VALUES (?, ?, ?, ?, ?, ?, ?)";
         
@@ -83,15 +83,20 @@ public class PessoaDAO {
             stmt.setString(7, pessoa.getSexo());
             stmt.executeUpdate();
             
-            return true;
+            return 1;
             
-        }catch(SQLException ex){
-
-            return false;
+        }catch (SQLException ex){
+            
+            if ("23505".equals(ex.getSQLState()) && ex.getMessage().contains("UniqueEmail")){
+                
+                return -1;
+        }
+            
+            return 0;
         }
     }
     
-    public boolean atualizar(Pessoa pessoa){
+    public int atualizar(Pessoa pessoa){
         
         String sql = "UPDATE empresa.pessoa SET nome = ?, email = ?, senha = ?, endereco = ?, data_nascimento = ?, sexo = ? WHERE cpf = ?";
         
@@ -106,12 +111,18 @@ public class PessoaDAO {
             stmt.setDate(5, dataSql);
             stmt.setString(6, pessoa.getSexo());
             stmt.setString(7, pessoa.getCpf());
+            stmt.executeUpdate();
             
-            return stmt.executeUpdate() > 0;
+            return 1;
             
-        }catch(SQLException ex){
-
-            return false;
+        }catch (SQLException ex){
+    
+            if ("23505".equals(ex.getSQLState()) && ex.getMessage().contains("UniqueEmail")){
+                
+                return -1;
+        }
+            
+            return 0;
         }
     }
     
@@ -124,25 +135,6 @@ public class PessoaDAO {
 
             return stmt.executeUpdate() > 0;
 
-        }catch(SQLException ex){
-
-            return false;
-        }
-    }
-    
-    public boolean existeEmail(String email, String cpf){
-        
-        String sql = "SELECT 1 FROM empresa.pessoa WHERE LOWER(email) = LOWER(?) AND cpf <> ?";
-        
-        try(PreparedStatement stmt = c.prepareStatement(sql)){
-            stmt.setString(1, email.trim());
-            stmt.setString(2, cpf);
-            
-            try(ResultSet tabelaResultado = stmt.executeQuery()){
-                
-                return tabelaResultado.next();
-            }
-            
         }catch(SQLException ex){
 
             return false;

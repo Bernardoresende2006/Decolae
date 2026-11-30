@@ -42,11 +42,6 @@ public class AeronaveControl {
             return "CPF do gerente inválido";
         }
         
-        if(viao.getNumAssentos() < 1 || viao.getNumAssentos() > 102){
-            
-            return "Números de assentos inválido";
-        }
-        
         if(viao.getLocalizacao() == null || viao.getLocalizacao().trim().isEmpty() || viao.getLocalizacao().length() > 50){
             
             return "Localização inválida";

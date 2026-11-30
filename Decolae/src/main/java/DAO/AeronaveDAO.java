@@ -29,13 +29,14 @@ public class AeronaveDAO {
             stmt.setString(2, aeronave.getModelo());
             stmt.setString(3, aeronave.getGerenteCpf());
             stmt.setString(4, aeronave.getLocalizacao());
-            stmt.setInt(5, aeronave.getNumAssentos());
+            stmt.setInt(5, 102);
             stmt.executeUpdate();
 
             return true;
 
         }catch(SQLException ex){
-
+            
+            System.out.println("Erro SQL Aeronave: " + ex.getMessage());
             return false;
         }
     }
@@ -48,7 +49,7 @@ public class AeronaveDAO {
             stmt.setString(1, aeronave.getModelo());
             stmt.setString(2, aeronave.getGerenteCpf());
             stmt.setString(3, aeronave.getLocalizacao());
-            stmt.setInt(4, aeronave.getNumAssentos());
+            stmt.setInt(4, 102);
             stmt.setInt(5, aeronave.getIdAeronave());
 
             return stmt.executeUpdate() > 0;

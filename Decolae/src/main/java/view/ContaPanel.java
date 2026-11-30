@@ -58,8 +58,15 @@ public class ContaPanel extends javax.swing.JPanel {
         this.salvarBtn.addActionListener(e -> {                
             Pessoa usuarioNovo = new Pessoa(this.cpfTextField.getText(), this.nomeTextField.getText(), this.emailTextField.getText(),
                     this.usuario.getSenha(), this.enderecoTextField.getText(), this.usuario.getDataNascimento(), this.usuario.getSexo());
-                            
-            boolean resultado = this.control.atualizaDadosConta(usuario, usuarioNovo);
+            
+            boolean resultado;
+            int resultadoAux = this.control.atualizaDadosConta(usuario, usuarioNovo);
+            
+            if(resultadoAux == 1){
+                resultado = true;
+            }else{
+                resultado = false;
+            }
             
             if(resultado) JOptionPane.showMessageDialog(this, "Atualização Feita");
             else{

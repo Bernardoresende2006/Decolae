@@ -22,8 +22,8 @@ public class PessoaControl {
         return dao.consultaCargoFuncionario(cpf);
     }
     
-    public boolean atualizaDadosConta(Pessoa usuarioAntigo, Pessoa usuarioNovo){
-        if(usuarioAntigo.equals(usuarioNovo)) return false;
+    public int atualizaDadosConta(Pessoa usuarioAntigo, Pessoa usuarioNovo){
+        if(usuarioAntigo.equals(usuarioNovo)) return 0;
         
         return dao.atualizar(usuarioNovo);
     }
@@ -113,27 +113,30 @@ public class PessoaControl {
                 return "Conta já existe nesse cpf.";
             }
             
-            if(dao.existeEmail(pessoa.getEmail().trim(), pessoa.getCpf())){
-                
-                return "Email já em uso.";
-            }
-            
             if(dao.existeEmFuncionario(pessoa.getCpf())){
                 
-                if(dao.atualizar(pessoa)){
+                int respostaF = dao.atualizar(pessoa);
+                
+                if(respostaF == 1){
                     
                     if(clienteControl.cadastrarCliente(pessoa.getCpf())){
                         
                         return "Conta cadastrada.";
                     }
                     
-                    return "Erro ao cadastrar como cliente";      
-                } 
+                    return "Erro ao cadastrar como cliente";  
+                    
+                }else if(respostaF == -1){
+                    
+                    return "Email já está em uso.";
+                }
                 
                 return "Erro ao cadastrar";
             }
-                  
-            if(dao.salvar(pessoa)){
+            
+            int respostaS = dao.salvar(pessoa);
+            
+            if(respostaS == 1){
                 
                 if(clienteControl.cadastrarCliente(pessoa.getCpf())){
                     
@@ -141,6 +144,9 @@ public class PessoaControl {
                 }
                 
                 return "Erro ao cadastrar como cliente.";
+            }else if(respostaS == -1){
+                
+                return "Email já está em uso.";
             }
             
             return "Erro ao cadastrar";

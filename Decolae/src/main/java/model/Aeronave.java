@@ -23,7 +23,7 @@ public class Aeronave {
         this.modelo = modelo;
         this.gerente_cpf = gerente_cpf;
         this.localizacao = localizacao;
-        this.num_assentos = num_assentos;
+        this.num_assentos = 102;
     }
 
     public int getIdAeronave() {

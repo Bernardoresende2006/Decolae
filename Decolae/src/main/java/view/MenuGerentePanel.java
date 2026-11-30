@@ -144,6 +144,10 @@ public class MenuGerentePanel extends JPanel {
             frameTelas.trocarTela("FuncionarioPanel")
         );
         
+        trajetoBtn.addActionListener(e ->
+            frameTelas.trocarTela("TrajetoPanel")
+        );
+        
         aeronavesBtn.addActionListener(e ->
             frameTelas.trocarTela("aeronavePanel")
         );

@@ -86,4 +86,44 @@ public class TrajetoDAO {
         }
     }
     
+    public boolean novoTrajeto(Trajeto t){
+        
+        String sql = "INSERT INTO empresa.trajeto (cidade_origem, cidade_destino, horario_partida, horario_chegada) "
+                + "VALUES (?, ?, ?, ?)";
+        
+        try(PreparedStatement consulta = c.prepareStatement(sql)){
+                consulta.setString(1, t.getOrigem());
+                consulta.setString(2, t.getDestino());
+                consulta.setObject(3, t.getHoraPartida());
+                consulta.setObject(4, t.getHoraChegada());
+                consulta.executeUpdate();
+                
+        }catch(SQLException ex){
+
+            return false;
+        }
+        return true;
+    }
+    
+    public boolean removerTrajeto(Trajeto t){
+        
+        String sql = "DELETE FROM empresa.trajeto "
+                + "WHERE cidade_origem = ? AND cidade_destino = ? AND horario_partida = ? AND horario_chegada = ?";
+        
+        try(PreparedStatement consulta = c.prepareStatement(sql)){
+            consulta.setString(1, t.getOrigem());
+            consulta.setString(2, t.getDestino());
+            consulta.setObject(3, t.getHoraPartida());
+            consulta.setObject(4, t.getHoraChegada());
+            int linhasAfetadas = consulta.executeUpdate();
+
+            if(linhasAfetadas == 0){
+                return false;
+            }
+        } catch(SQLException ex){
+            return false;
+        }
+        return true;
+    }
+    
 }

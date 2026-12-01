@@ -28,7 +28,7 @@ public class TrajetoPanel extends javax.swing.JPanel {
     private Trajeto trajetoSelecionado;
     private TrajetoDialog trajetoDialog;
 //    private VerificarCPFDialog verifycpfDialog;
-//    private CadastrarFuncDialog cadastrarFuncionarioDialog;
+    private CadastrarTrajetoDialog cadastrarTrajetoDialog;
     
     private final Color FUNDO = new Color(11, 18, 32);
     private final Color FUNDO_CARD = new Color(23, 34, 53);
@@ -48,8 +48,7 @@ public class TrajetoPanel extends javax.swing.JPanel {
     
     public void inicializarVariaveis(){
         this.trajetoDialog = new TrajetoDialog(this.frameTelas, true);
-//        this.verifycpfDialog = new VerificarCPFDialog(this.frameTelas, true);
-//        this.cadastrarFuncionarioDialog = new CadastrarFuncDialog(this.frameTelas, true);
+        this.cadastrarTrajetoDialog = new CadastrarTrajetoDialog(this.frameTelas, true);
     }
     
     public void carregarTrajetos(){
@@ -122,8 +121,8 @@ public class TrajetoPanel extends javax.swing.JPanel {
         // Botões no padrão FlatLaf
         estilizarBotao(this.VoltarButton, "#087EBD", "#1EA0DC", "#075985");
         estilizarBotao(this.EditarButton, "#087EBD", "#1EA0DC", "#075985");
-        estilizarBotao(this.CadastrarFuncionarioButton, "#EA580C", "#F97316", "#C2410C");
-        estilizarBotao(this.ExcluirFuncionarioButton, "#DC2626", "#EF4444", "#B91C1C");
+        estilizarBotao(this.CadastrarTrajetoButton, "#EA580C", "#F97316", "#C2410C");
+        estilizarBotao(this.ExcluirTrajetoButton, "#DC2626", "#EF4444", "#B91C1C");
     }
 
     private void estilizarBotao(javax.swing.JButton btn, String bg, String hover, String pressed) {
@@ -150,8 +149,8 @@ public class TrajetoPanel extends javax.swing.JPanel {
         jTextField1 = new javax.swing.JTextField();
         VoltarButton = new javax.swing.JButton();
         EditarButton = new javax.swing.JButton();
-        CadastrarFuncionarioButton = new javax.swing.JButton();
-        ExcluirFuncionarioButton = new javax.swing.JButton();
+        CadastrarTrajetoButton = new javax.swing.JButton();
+        ExcluirTrajetoButton = new javax.swing.JButton();
 
         TituloPanel.setBackground(new java.awt.Color(23, 34, 53));
 
@@ -189,11 +188,11 @@ public class TrajetoPanel extends javax.swing.JPanel {
         EditarButton.setText("Editar");
         EditarButton.addActionListener(this::EditarButtonActionPerformed);
 
-        CadastrarFuncionarioButton.setText("Cadastrar Trajeto");
-        CadastrarFuncionarioButton.addActionListener(this::CadastrarFuncionarioButtonActionPerformed);
+        CadastrarTrajetoButton.setText("Cadastrar Trajeto");
+        CadastrarTrajetoButton.addActionListener(this::CadastrarTrajetoButtonActionPerformed);
 
-        ExcluirFuncionarioButton.setText("Excluir Funcionário");
-        ExcluirFuncionarioButton.addActionListener(this::ExcluirFuncionarioButtonActionPerformed);
+        ExcluirTrajetoButton.setText("Excluir Trajeto");
+        ExcluirTrajetoButton.addActionListener(this::ExcluirTrajetoButtonActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -208,9 +207,9 @@ public class TrajetoPanel extends javax.swing.JPanel {
                         .addGap(40, 40, 40)
                         .addComponent(EditarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(CadastrarFuncionarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(CadastrarTrajetoButton, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(54, 54, 54)
-                        .addComponent(ExcluirFuncionarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(ExcluirTrajetoButton, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(60, 60, 60)
                         .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(49, 49, 49)))
@@ -233,8 +232,8 @@ public class TrajetoPanel extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(EditarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(VoltarButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(CadastrarFuncionarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(ExcluirFuncionarioButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(CadastrarTrajetoButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ExcluirTrajetoButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(231, Short.MAX_VALUE))
         );
 
@@ -287,21 +286,12 @@ public class TrajetoPanel extends javax.swing.JPanel {
 
     
     
-    private void CadastrarFuncionarioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CadastrarFuncionarioButtonActionPerformed
-//        this.verifycpfDialog.setVisible(true);
-//        if(verifycpfDialog.verificator == 1){
-//            cadastrarFuncionarioDialog.prepararParaFuncionarioExistente(verifycpfDialog.cpfVerificado);
-//            this.cadastrarFuncionarioDialog.setVisible(true);
-//        }
-//        if(verifycpfDialog.verificator == 2){
-//            cadastrarFuncionarioDialog.mode = false;
-//            cadastrarFuncionarioDialog.prepararParaNovoFuncionario();
-//            this.cadastrarFuncionarioDialog.setVisible(true);
-//        }
-//        carregarFuncionarios();
-    }//GEN-LAST:event_CadastrarFuncionarioButtonActionPerformed
+    private void CadastrarTrajetoButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CadastrarTrajetoButtonActionPerformed
+        this.cadastrarTrajetoDialog.setVisible(true);
+        carregarTrajetos();
+    }//GEN-LAST:event_CadastrarTrajetoButtonActionPerformed
 
-    private void ExcluirFuncionarioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExcluirFuncionarioButtonActionPerformed
+    private void ExcluirTrajetoButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExcluirTrajetoButtonActionPerformed
         Trajeto selecionado = jList2.getSelectedValue();
         
         if(selecionado == null){
@@ -326,30 +316,30 @@ public class TrajetoPanel extends javax.swing.JPanel {
             return; 
         }
         
-//        boolean remocao = control.removerFuncionario(selecionado.getCpf());
-//        if (remocao) {
-//            JOptionPane.showMessageDialog(
-//                this, 
-//                "Trajeto excluído(a) com sucesso!", 
-//                "Sucesso", 
-//                JOptionPane.INFORMATION_MESSAGE
-//            );
-//        } else {
-//            JOptionPane.showMessageDialog(
-//                this, 
-//                "Erro ao excluir o trajeto. Verifique se ele possui vínculos no sistema.", 
-//                "Erro", 
-//                JOptionPane.ERROR_MESSAGE
-//            );
-//        }
-//        carregarFuncionarios();
-    }//GEN-LAST:event_ExcluirFuncionarioButtonActionPerformed
+        boolean remocao = control.removerTrajeto(selecionado);
+        if (remocao) {
+            JOptionPane.showMessageDialog(
+                this, 
+                "Trajeto excluído(a) com sucesso!", 
+                "Sucesso", 
+                JOptionPane.INFORMATION_MESSAGE
+            );
+        } else {
+            JOptionPane.showMessageDialog(
+                this, 
+                "Erro ao excluir o trajeto. Verifique se ele possui vínculos no sistema.", 
+                "Erro", 
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+        carregarTrajetos();
+    }//GEN-LAST:event_ExcluirTrajetoButtonActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton CadastrarFuncionarioButton;
+    private javax.swing.JButton CadastrarTrajetoButton;
     private javax.swing.JButton EditarButton;
-    private javax.swing.JButton ExcluirFuncionarioButton;
+    private javax.swing.JButton ExcluirTrajetoButton;
     private javax.swing.JPanel TituloPanel;
     private javax.swing.JLabel TituloTextPanel;
     private javax.swing.JButton VoltarButton;

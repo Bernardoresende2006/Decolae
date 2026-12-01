@@ -27,4 +27,14 @@ public class TrajetoControl {
         return dao.atualizarTrajeto(a, n);
     }
     
+    public boolean cadastrarTrajeto(Trajeto t){
+        
+        return dao.novoTrajeto(t);
+    }
+    
+    public boolean removerTrajeto(Trajeto t){
+        
+        return dao.removerTrajeto(t);
+    }
+    
 }

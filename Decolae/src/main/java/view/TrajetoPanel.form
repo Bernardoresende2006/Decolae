@@ -48,9 +48,9 @@
                           <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
                           <Component id="EditarButton" min="-2" pref="100" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
-                          <Component id="CadastrarFuncionarioButton" min="-2" pref="239" max="-2" attributes="0"/>
+                          <Component id="CadastrarTrajetoButton" min="-2" pref="239" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
-                          <Component id="ExcluirFuncionarioButton" min="-2" pref="239" max="-2" attributes="0"/>
+                          <Component id="ExcluirTrajetoButton" min="-2" pref="239" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="60" max="-2" attributes="0"/>
                           <Component id="VoltarButton" min="-2" pref="100" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="49" max="-2" attributes="0"/>
@@ -78,8 +78,8 @@
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="EditarButton" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
                       <Component id="VoltarButton" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
-                      <Component id="CadastrarFuncionarioButton" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
-                      <Component id="ExcluirFuncionarioButton" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
+                      <Component id="CadastrarTrajetoButton" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
+                      <Component id="ExcluirTrajetoButton" alignment="3" min="-2" pref="35" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="231" max="32767" attributes="0"/>
               </Group>
@@ -177,20 +177,20 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="EditarButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="CadastrarFuncionarioButton">
+        <Component class="javax.swing.JButton" name="CadastrarTrajetoButton">
           <Properties>
             <Property name="text" type="java.lang.String" value="Cadastrar Trajeto"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CadastrarFuncionarioButtonActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CadastrarTrajetoButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="ExcluirFuncionarioButton">
+        <Component class="javax.swing.JButton" name="ExcluirTrajetoButton">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Excluir Funcion&#xe1;rio"/>
+            <Property name="text" type="java.lang.String" value="Excluir Trajeto"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ExcluirFuncionarioButtonActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ExcluirTrajetoButtonActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

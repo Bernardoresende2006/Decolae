@@ -63,6 +63,18 @@ public class VooControl {
         return dao.listarFuncionariosPorCargo(COMISSARIO);
     }
     
+    public List<Funcionario> pilotosDisponiveis(LocalDate data, Trajeto t, int numVooIgnorar) {
+        return filtrarDisponiveis(pilotos(), data, t, numVooIgnorar);
+    }
+
+    public List<Funcionario> copilotosDisponiveis(LocalDate data, Trajeto t, int numVooIgnorar) {
+        return filtrarDisponiveis(copilotos(), data, t, numVooIgnorar);
+    }
+
+    public List<Funcionario> comissariosDisponiveis(LocalDate data, Trajeto t, int numVooIgnorar) {
+        return filtrarDisponiveis(comissarios(), data, t, numVooIgnorar);
+    }
+
     private String validarCargo(String cpf, String cargoEsperado, String nomeFuncao) {
     String cargo = pessoaControl.verificaCargo(cpf);
 
@@ -289,6 +301,30 @@ public class VooControl {
 
         return "OK";
     }
+    
+    private List<Funcionario> filtrarDisponiveis(List<Funcionario> todos, LocalDate data,
+                                             Trajeto trajeto, int numVooIgnorar) {
+        
+        List<Funcionario> livres = new ArrayList<>();
+        if (data == null || trajeto == null) return livres;
+
+        Voo candidato = new Voo();
+        candidato.setNumVoo(numVooIgnorar);
+        candidato.setData(data);
+        candidato.setOrigem(trajeto.getOrigem());
+        candidato.setDestino(trajeto.getDestino());
+        candidato.setHoraPartida(trajeto.getHoraPartida());
+        candidato.setHoraChegada(trajeto.getHoraChegada());
+
+        for (Funcionario f : todos) {
+            if ("OK".equals(validarEscalaTripulante(f.getCpf(), "funcionário", candidato))) {
+                livres.add(f);
+            }
+        }
+        return livres;
+    }
+
+
     
     public ArrayList<Voo> buscarVoosEscalados(String cpfMembro){
         if(cpfMembro != null && !cpfMembro.trim().isEmpty()){

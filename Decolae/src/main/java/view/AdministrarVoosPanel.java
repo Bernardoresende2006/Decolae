@@ -33,16 +33,17 @@ public class AdministrarVoosPanel extends JPanel {
 
     private FrameTelas frameTelas;
 
-    // CORES
     private final Color FUNDO = new Color(11, 18, 32);
     private final Color AZUL = new Color(8, 126, 189);
     private final Color CIANO = new Color(56, 189, 248);
     private final Color BRANCO = Color.WHITE;
     private final Color CINZA = new Color(148, 163, 184);
     private final Color COMPONENTE = new Color(30, 41, 59);
+    
     private JButton limparBtn;
     private int numVooSelecionado = -1;  
-    // COMPONENTES
+    private List<Funcionario> comissariosLivres = new ArrayList<>();
+    
     private VooControl control;
 
     private JTable tabelaVoos;
@@ -182,7 +183,7 @@ public class AdministrarVoosPanel extends JPanel {
         editarBtn.addActionListener(e -> editarVoo());
         excluirBtn.addActionListener(e -> excluirVoo());
         limparBtn.addActionListener(e -> limparFormulario());
-        configurarFiltroAeronaves();
+        configurarFiltros();
 
         tabelaVoos.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) preencherFormulario();
@@ -613,15 +614,67 @@ public class AdministrarVoosPanel extends JPanel {
             selecionarCombo(aeronaveCombo, a -> a.getIdAeronave() == anterior.getIdAeronave());
         }
     }
+    
+    private void atualizarFuncionariosDisponiveis() {
+        Trajeto trajeto = (Trajeto) trajetoCombo.getSelectedItem();
+        LocalDate data = lerDataOuNull();
+        boolean pronto = trajeto != null && data != null;
 
-    private void configurarFiltroAeronaves() {
-        trajetoCombo.addActionListener(e -> atualizarAeronavesDisponiveis());
+        recarregarFuncionarios(pilotoCombo, "piloto",
+                control.pilotosDisponiveis(data, trajeto, numVooSelecionado), pronto);
+
+        recarregarFuncionarios(copilotoCombo, "copiloto",
+                control.copilotosDisponiveis(data, trajeto, numVooSelecionado), pronto);
+
+        comissariosLivres = control.comissariosDisponiveis(data, trajeto, numVooSelecionado);
+        recarregarFuncionarios(comissario1Combo, "comissário", comissariosLivres, pronto);
+        atualizarComissario2();
+    }
+
+    private void atualizarComissario2() {
+        Trajeto trajeto = (Trajeto) trajetoCombo.getSelectedItem();
+        boolean pronto = trajeto != null && lerDataOuNull() != null;
+
+        Funcionario com1 = (Funcionario) comissario1Combo.getSelectedItem();
+
+        List<Funcionario> lista = new ArrayList<>();
+        for (Funcionario f : comissariosLivres) {
+            if (com1 == null || !f.getCpf().equals(com1.getCpf())) lista.add(f);
+        }
+
+        recarregarFuncionarios(comissario2Combo, "comissário", lista, pronto);
+    }
+
+    private void recarregarFuncionarios(JComboBox<Funcionario> combo, String papel,
+                                        List<Funcionario> livres, boolean pronto) {
+        Funcionario anterior = (Funcionario) combo.getSelectedItem();
+
+        String aviso = "Selecione o " + papel;
+        if (!pronto) aviso = "Escolha o trajeto e a data primeiro";
+        else if (livres.isEmpty()) aviso = "Nenhum " + papel + " disponível";
+
+        carregarCombo(combo, aviso, livres);
+
+        if (anterior != null) {
+            selecionarCombo(combo, f -> f.getCpf().equals(anterior.getCpf()));
+        }
+    }
+
+    private void configurarFiltros() {
+        Runnable atualizar = () -> {
+            atualizarAeronavesDisponiveis();
+            atualizarFuncionariosDisponiveis();
+        };
+
+        trajetoCombo.addActionListener(e -> atualizar.run());
 
         partidaDataTxt.getDocument().addDocumentListener(new DocumentListener() {
-            @Override public void insertUpdate(DocumentEvent e)  { atualizarAeronavesDisponiveis(); }
-            @Override public void removeUpdate(DocumentEvent e)  { atualizarAeronavesDisponiveis(); }
-            @Override public void changedUpdate(DocumentEvent e) { atualizarAeronavesDisponiveis(); }
+            @Override public void insertUpdate(DocumentEvent e)  { atualizar.run(); }
+            @Override public void removeUpdate(DocumentEvent e)  { atualizar.run(); }
+            @Override public void changedUpdate(DocumentEvent e) { atualizar.run(); }
         });
+
+        comissario1Combo.addActionListener(e -> atualizarComissario2());
     }
 
 }

@@ -96,7 +96,7 @@ public class FuncionarioPanel extends javax.swing.JPanel {
         this.jTextField1.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         this.jTextField1.putClientProperty(
             "FlatLaf.style",
-            "arc: 12; background: #0F172A; border: 1,1,1,1, #334155, 1, 12"
+            "background: #0F172A; border: 1,1,1,1, #334155, 1, 12"
         );
 
         // Lista de funcionários

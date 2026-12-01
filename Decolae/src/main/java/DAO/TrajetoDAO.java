@@ -23,12 +23,6 @@ public class TrajetoDAO {
         this.c = Conexao.obterConexao();
     }
     
-    public boolean existeTrajeto(String city_origem, String city_destino){
-        
-        String sql = "SELECT ";
-        return true;
-    }
-    
     public ArrayList<Trajeto> listarTrajetos(){
         
         ArrayList<Trajeto> TodosTrajetos = new ArrayList<>();
@@ -90,6 +84,9 @@ public class TrajetoDAO {
         
         String sql = "INSERT INTO empresa.trajeto (cidade_origem, cidade_destino, horario_partida, horario_chegada) "
                 + "VALUES (?, ?, ?, ?)";
+        if(existenciaTrajeto(t)){
+            return false;
+        }
         
         try(PreparedStatement consulta = c.prepareStatement(sql)){
                 consulta.setString(1, t.getOrigem());
@@ -124,6 +121,26 @@ public class TrajetoDAO {
             return false;
         }
         return true;
+    }
+    
+    public boolean existenciaTrajeto(Trajeto t){
+        
+        String sql = "SELECT cidade_origem "
+                + "FROM empresa.trajeto "
+                + "WHERE cidade_origem = ? AND cidade_destino = ? AND horario_partida = ? AND horario_chegada = ?";
+        
+        try(PreparedStatement consulta = c.prepareStatement(sql)){
+                consulta.setString(1, t.getOrigem());
+                consulta.setString(2, t.getDestino());
+                consulta.setObject(3, t.getHoraPartida());
+                consulta.setObject(4, t.getHoraChegada());
+                ResultSet resultado = consulta.executeQuery();
+                return resultado.next();
+                
+        }catch(SQLException ex){
+
+            return true;
+        }
     }
     
 }

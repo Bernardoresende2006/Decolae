@@ -81,9 +81,9 @@ public class TrajetoPanel extends javax.swing.JPanel {
 
         // Card principal
         this.jPanel1.setBackground(FUNDO_CARD);
-        this.jPanel1.putClientProperty(
+        this.jTextField1.putClientProperty(
             "FlatLaf.style",
-            "arc: 20; background: #172235; border: 1,1,1,1, #334155, 1, 20"
+            "background: #0F172A; border: 1,1,1,1, #334155, 1, 12"
         );
 
         // Cabeçalho das colunas da lista

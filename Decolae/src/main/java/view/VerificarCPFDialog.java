@@ -192,7 +192,8 @@ public class VerificarCPFDialog extends javax.swing.JDialog {
             campo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
             campo.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12)); // Margem interna
             campo.putClientProperty("FlatLaf.style",
-                "arc: 12; borderColor: #CBD5E1; focusedBorderColor: #0284C7; borderWidth: 1; focusWidth: 2; margin: 0,12,0,12");
+                "background: #F8FAFC; borderColor: #CBD5E1; focusedBorderColor: #0284C7; " +
+                "borderWidth: 1; focusWidth: 2; margin: 8,12,8,12");
         }
 
         VoltarButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

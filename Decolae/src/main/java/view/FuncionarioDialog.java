@@ -330,7 +330,7 @@ public class FuncionarioDialog extends javax.swing.JDialog {
         campo.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12));
         campo.putClientProperty(
             "FlatLaf.style",
-            "arc: 12; background: #0F172A; foreground: #FFFFFF; " +
+            "background: #0F172A; foreground: #FFFFFF; " +
             "borderColor: #334155; focusedBorderColor: #0284C7; " +
             "borderWidth: 1; focusWidth: 2; margin: 0,12,0,12"
         );

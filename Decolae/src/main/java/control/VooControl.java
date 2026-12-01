@@ -262,30 +262,23 @@ public class VooControl {
 
                 if (p[0].isBefore(fimAnterior)) {
                     if (atual == v || anterior == v) {
-                        return "O " + nomeFuncao + " já está escalado no voo "
-                             + (atual == v ? anterior.getNumVoo() : atual.getNumVoo())
-                             + " nesse horário.";
+                        return "indisponivel";
                     }
 
                 } else if (p[0].isBefore(fimJanela)) {
                     if (jornadaTemNovo || atual == v) {
                         if (!anterior.getDestino().equalsIgnoreCase(atual.getOrigem())) {
-                            return "O " + nomeFuncao + " só pode seguir para outro voo dentro das "
-                                 + JANELA_DISPONIVEL_HORAS + "h se ele sair de " + anterior.getDestino()
-                                 + " (destino do voo " + anterior.getNumVoo() + ").";
+                            return "indisponivel";
                         }
                         if (p[1].isAfter(fimJanela)) {
-                            return "O " + nomeFuncao + " não pode fazer o voo " + atual.getNumVoo()
-                                 + ": ele terminaria depois das " + JANELA_DISPONIVEL_HORAS
-                                 + "h de jornada.";
+                            return "indisponivel";
                         }
                     }
                     if (atual == v) jornadaTemNovo = true;
 
                 } else if (p[0].isBefore(fimDescanso)) {
                     if (jornadaTemNovo || atual == v) {
-                        return "O " + nomeFuncao + " está em descanso (" + DESCANSO_HORAS
-                             + "h após a jornada de " + JANELA_DISPONIVEL_HORAS + "h).";
+                        return "indisponivel";
                     }
 
                 } else {
